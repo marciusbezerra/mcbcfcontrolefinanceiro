@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type='text/xsl' href='_UpgradeReport_Files/UpgradeReport.xslt'?><UpgradeLog>
+<Properties><Property Name="Solution" Value="MCBCF">
+</Property><Property Name="Solution File" Value="\\Tera-server\d\Servicos\Para o CD RW\Prog\C# .NET\MCBCF - Controle Financeiro\MCBCF.sln">
+</Property><Property Name="Date" Value="domingo, 25 de abril de 2010">
+</Property><Property Name="Time" Value="13:46">
+</Property></Properties><Event ErrorLevel="0" Project="MCBCF" Source="MCBCF.csproj" Description="Project converted successfully">
+</Event><Event ErrorLevel="3" Project="MCBCF" Source="MCBCF.csproj" Description="Converted">
+</Event><Event ErrorLevel="0" Project="" Source="MCBCF.sln" Description="Solution converted successfully">
+</Event><Event ErrorLevel="3" Project="" Source="MCBCF.sln" Description="Converted">
+</Event><Event ErrorLevel="0" Project="MCBCF" Source="MCBCF.csproj" Description="Scan complete: Upgrade not required for project files.">
+</Event></UpgradeLog>

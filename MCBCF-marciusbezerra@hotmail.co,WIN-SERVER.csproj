@@ -1,0 +1,509 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B5A39839-D79F-499D-A8E2-FBE6A39E2C4D}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MCBCF</RootNamespace>
+    <AssemblyName>MCBCF</AssemblyName>
+    <ManifestCertificateThumbprint>5AB3F78AE34A8335EDCEBF095EE81BB9026DC1C9</ManifestCertificateThumbprint>
+    <ManifestKeyFile>MCBCF_TemporaryKey.pfx</ManifestKeyFile>
+    <GenerateManifests>true</GenerateManifests>
+    <SignManifests>true</SignManifests>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <ApplicationIcon>Coins.ico</ApplicationIcon>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>1</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MyGeneration.dOOdads_2005, Version=5.0.0.0, Culture=neutral, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Categorias.cs" />
+    <Compile Include="dsCategorias.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsCategorias.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="dsPagar.cs">
+      <DependentUpon>dsPagar.xsd</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="dsPagar.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsPagar.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="dsUsuarios.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsUsuarios.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="fmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmLogin.Designer.cs">
+      <DependentUpon>fmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmUsuariosEd.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmUsuariosEd.Designer.cs">
+      <DependentUpon>fmUsuariosEd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmCategorias.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmCategorias.Designer.cs">
+      <DependentUpon>fmCategorias.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmCategoriasEd.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmCategoriasEd.Designer.cs">
+      <DependentUpon>fmCategoriasEd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmContasPagas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmContasPagas.Designer.cs">
+      <DependentUpon>fmContasPagas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmContasRecebidas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmContasRecebidas.Designer.cs">
+      <DependentUpon>fmContasRecebidas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmFluxoCaixa.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmFluxoCaixa.Designer.cs">
+      <DependentUpon>fmFluxoCaixa.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmPagar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmPagar.Designer.cs">
+      <DependentUpon>fmPagar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmPagarEd.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmPagarEd.Designer.cs">
+      <DependentUpon>fmPagarEd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmPagarParcelas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmPagarParcelas.Designer.cs">
+      <DependentUpon>fmPagarParcelas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmQuitarConta.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmQuitarConta.Designer.cs">
+      <DependentUpon>fmQuitarConta.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmReceber.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmReceber.Designer.cs">
+      <DependentUpon>fmReceber.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmReceberConta.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmReceberConta.Designer.cs">
+      <DependentUpon>fmReceberConta.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmReceberEd.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmReceberEd.Designer.cs">
+      <DependentUpon>fmReceberEd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmReceberParcelas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmReceberParcelas.Designer.cs">
+      <DependentUpon>fmReceberParcelas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmMain.Designer.cs">
+      <DependentUpon>fmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="fmUsuarios.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fmUsuarios.Designer.cs">
+      <DependentUpon>fmUsuarios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InputBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pagar.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="fmLogin.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmUsuariosEd.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmUsuariosEd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmCategorias.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmCategorias.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmCategoriasEd.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmCategoriasEd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmContasPagas.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmContasPagas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmContasRecebidas.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmContasRecebidas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmFluxoCaixa.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmFluxoCaixa.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmPagar.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmPagar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmPagarEd.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmPagarEd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmPagarParcelas.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmPagarParcelas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmQuitarConta.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmQuitarConta.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmReceber.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmReceber.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmReceberConta.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmReceberConta.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmReceberEd.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmReceberEd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmReceberParcelas.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmReceberParcelas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmMain.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="fmUsuarios.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>fmUsuarios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InputBox.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>InputBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="app.config" />
+    <None Include="dsCategorias.xsc">
+      <DependentUpon>dsCategorias.xsd</DependentUpon>
+    </None>
+    <None Include="dsCategorias.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsCategorias.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="dsCategorias.xss">
+      <DependentUpon>dsCategorias.xsd</DependentUpon>
+    </None>
+    <None Include="dsPagar.xsc">
+      <DependentUpon>dsPagar.xsd</DependentUpon>
+    </None>
+    <None Include="dsPagar.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsPagar.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="dsPagar.xss">
+      <DependentUpon>dsPagar.xsd</DependentUpon>
+    </None>
+    <None Include="dsUsuarios.xsc">
+      <DependentUpon>dsUsuarios.xsd</DependentUpon>
+    </None>
+    <None Include="dsUsuarios.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsUsuarios.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="dsUsuarios.xss">
+      <DependentUpon>dsUsuarios.xsd</DependentUpon>
+    </None>
+    <None Include="MCBCF_TemporaryKey.pfx" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_002.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_003.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_004.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_005.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_006.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_007.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_008.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_009.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_010.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_011.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_012.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_013.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_014.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_015.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_016.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\ScriptResource_017.axd" />
+    <None Include="Suporte\ms132679.aspx_arquivos\WebResource.axd" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Receber.cs" />
+    <Compile Include="Usuarios.cs" />
+    <Compile Include="Util.cs" />
+    <Compile Include="_Categorias.cs" />
+    <Compile Include="_Pagar.cs" />
+    <Compile Include="_Receber.cs" />
+    <Compile Include="_Usuarios.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Coins.ico" />
+    <Content Include="MCBCF.mdb">
+    </Content>
+    <None Include="Resources\add-32x32.png" />
+    <None Include="Resources\edit-32x32.png" />
+    <None Include="Resources\delete-32x32.png" />
+    <None Include="Resources\accept-32x32.png" />
+    <None Include="Resources\close-32x32.png" />
+    <None Include="Resources\add-user-32x32.png" />
+    <None Include="Resources\group-of-users-32x32.png" />
+    <None Include="Resources\delete-user-32x32.png" />
+    <None Include="Resources\key-48x48.png" />
+    <Content Include="Suporte\MCBCF.TXT" />
+    <Content Include="Suporte\Modelo.TXT" />
+    <Content Include="Suporte\ms132679.aspx.htm" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\arrow-off.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\broker.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\c.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\download_sl_button.png" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\download_sl_logo_tagline_bottom.png" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\e.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\Global.css" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\green-middle.jpg" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\help.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\InlineEditor.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\js.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\js_002.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\Library.css" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\minus.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\minus_002.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\ms132679.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\msdn.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\msdn.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\mtps-1668.css" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\mtps-1668.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\o.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\popdownarrow-msdn-right.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\popdownarrow-msdn-right_002.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\rtg_comcon.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\rtg_email.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\rtg_print.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\s.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\ScriptResource.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\ScriptResource_002.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\search_button.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\Silverlight.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\SiteRecruit_PageConfiguration_p15808382mt-3332mt.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\sscorlib.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\ssmoz.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\toolbar.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\trans_pixel.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\WebResource.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\WebResource.js" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\WebResource_002.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\WebResource_003.gif" />
+    <Content Include="Suporte\ms132679.aspx_arquivos\webtrendsscript.js" />
+    <Content Include="Suporte\ShowPost.aspx.htm" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\alertme_EN.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\AnsweredQuestionIcon.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\AnsweredQuestion_topic_notread.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\AnswerIcon.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\broker.js" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\css.css" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\default.css" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\gradient.jpg" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\gradient_002.jpg" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\icon_mini_faq.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\icon_mini_home.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\icon_mini_memberlist.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\icon_mini_myforums.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\icon_mini_search.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\icon_mini_topanswerers.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\icon_post_show.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\msdn_masthead_ltr.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\newpost_en_US.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\ql.css" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\ql.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\ql.js" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\quote_en_US.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\signin.htm" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\Spacer.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\stars1.png" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\stars4.png" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\text.jpg" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\trans_pixel.gif" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\WebResource.css" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\WebResource.js" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\wt.js" />
+    <Content Include="Suporte\ShowPost.aspx_arquivos\xml.gif" />
+    <Content Include="Suporte\ShowPost1.aspx.htm" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\alertme_EN.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\AnsweredQuestionIcon.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\AnsweredQuestion_topic_popular_notread.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\AnswerIcon.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\broker.js" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\CodeSampleIcon.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\CommentIcon.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\css.css" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\default.css" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\emotion-1.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\gradient.jpg" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\gradient_002.jpg" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\icon-quote.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\icon_mini_faq.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\icon_mini_home.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\icon_mini_memberlist.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\icon_mini_myforums.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\icon_mini_search.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\icon_mini_topanswerers.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\icon_post_show.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\msdn_masthead_ltr.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\newpost_en_US.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\ql.css" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\ql.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\ql.js" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\quote_en_US.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\signin.htm" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\Spacer.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\stars0.png" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\stars1.png" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\stars2.png" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\text.jpg" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\trans_pixel.gif" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\WebResource.css" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\WebResource.js" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\wt.js" />
+    <Content Include="Suporte\ShowPost1.aspx_arquivos\xml.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

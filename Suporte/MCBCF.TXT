@@ -1,0 +1,68 @@
+
+dataGridView1.SelectedRows[0].Cells["ColumName"];
+str = DataGridView.SelectedRows[0].Cells[X].Value.ToString();
+
+
+foreach (DataGridViewRow row in this.dataGridView1.Rows)
+
+{
+
+if (row.Cells["Col1"].Value == "aaa")
+
+{
+
+row.Selected = true;
+
+}
+
+} 
+
+((DataRowView)bm.Current).Row;
+Dt.DefaultView.Table.Rows[MyGrid.CurrentRowIndex]["Name"].ToString());
+DataRow row = ((DataRowView)selected).Row;
+
+DataRowView ObjRowView = (DataRowView) e.Item.DataItem;
+EmployeesTDS.EmployeesRow CurrentRow = (EmployeesTDS.EmployeesRow) ObjRowView.Row;
+
+
+
+emps.Query.AddOrderBy(Employees.ColumnNames.LastName, WhereParameter.Dir.ASC);
+
+            Employees emps = new Employees();
+            if(emps.LoadAll())
+            {
+                DataColumn col = emps.AddColumn("FullName", Type.GetType("System.String"));
+                col.Expression = Employees.ColumnNames.LastName + "+ ', ' + " + Employees.ColumnNames.FirstName;
+
+                string fullName;
+
+                do
+                    fullName = emps.GetColumn("FullName") as string;
+                while(emps.MoveNext());
+            }
+
+
+
+
+
+TransactionMgr tx = TransactionMgr.ThreadTransactionMgr();
+try
+{
+Employees emps = new Employees();
+emps.AddNew();
+emps.FirstName = "Jimmy";
+emps.LastName = "Doe";
+Products prds = new Products();
+prds.AddNew();
+prds.ProductName = " Lunch Box ";
+prds.Discontinued = false;
+tx.BeginTransaction();
+emps.Save();
+prds.Save();
+tx.CommitTransaction();
+}
+catch(Exception ex)
+{
+tx.RollbackTransaction();
+TransactionMgr.ThreadTransactionMgrReset();
+}

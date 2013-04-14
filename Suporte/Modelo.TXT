@@ -1,0 +1,180 @@
+
+        private Categorias registro;
+
+        internal Categorias Registro 
+        {
+            get
+            {
+                return registro;
+            }
+            set
+            {
+                registro = value;
+            }
+        }
+        
+        
+
+        private void LimparCampos()
+        {
+            lbId.Text = "(Automático)";
+            txDescricao.Clear();
+        }
+
+        private void ValidarDados()
+        {
+            if (txDescricao.Text.Trim() == string.Empty)
+            {
+                txDescricao.Focus();
+                throw new Exception("O campo descrição é obrigatório!");
+            }
+        }
+
+        private void PreencherCampos()
+        {
+            lbId.Text = registro.Id.ToString().Trim();
+            txDescricao.Text = registro.Descricao.Trim();
+        }
+
+        private void AdicionarRegistro()
+        {
+            ValidarDados();
+            Categorias cat = new Categorias();
+            cat.ConnectionString = Categorias.DefaultConnectionStringConfig;
+            cat.AddNew();
+            cat.Descricao = txDescricao.Text.Trim();
+            cat.Save();
+            registro = cat;
+        }
+
+        private void ModificarRegistro()
+        {
+            ValidarDados();
+            registro.Descricao = txDescricao.Text.Trim();
+            registro.Save();
+        }
+
+        public fmCategoriasEd()
+        {
+            InitializeComponent();
+        }
+
+        private void fmCategoriasEd_Load(object sender, EventArgs e)
+        {
+            if (registro == null)
+            {
+                LimparCampos();
+            }
+            else
+            {
+                PreencherCampos();
+            }
+        }
+
+        private void btCancelar_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void btSalvar_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (registro == null)
+                {
+                    AdicionarRegistro();
+                }
+                else
+                {
+                    ModificarRegistro();
+                }
+                DialogResult = DialogResult.OK;
+            }
+            catch (Exception ex)
+            {
+                Util.MsgErro(ex.Message);
+            }
+        }
+
+
+        private dsCategorias.CategoriasRow CategoriasCurrentRow()
+        {
+            DataRowView RowView = (DataRowView)categoriasBindingSource.Current;
+            if (RowView != null)
+                return (dsCategorias.CategoriasRow)RowView.Row;
+            return null;
+
+        }
+
+        private void btCarregar_Click(object sender, EventArgs e)
+        {
+            dsCategorias.Clear();
+            GetCategorias(txDescricao.Text);
+        }
+
+        private void GetCategorias(string descricao)
+        {
+            Categorias cat = new Categorias();
+            cat.Where.Descricao.Value = "%" + descricao + "%";
+            cat.Where.Descricao.Operator = WhereParameter.Operand.Like;
+            cat.ConnectionString = Categorias.DefaultConnectionStringConfig;
+            dsCategorias.Categorias.Load(cat.Query.ReturnReader(), LoadOption.OverwriteChanges);
+        }
+
+        private void btIncluir_Click(object sender, EventArgs e)
+        {
+            fmCategoriasEd catEd = new fmCategoriasEd();
+            catEd.Registro = null;
+            if (catEd.ShowDialog() == DialogResult.OK)
+            {
+                GetCategorias(txDescricao.Text);
+                categoriasBindingSource.Position =
+                    categoriasBindingSource.Find("Id", catEd.Registro.Id);
+            }
+        }
+
+        private void fmCategorias_Load(object sender, EventArgs e)
+        {
+            GetCategorias(txDescricao.Text);
+            categoriasBindingSource.MoveFirst();
+        }
+
+        private void btModificar_Click(object sender, EventArgs e)
+        {
+            dsCategorias.CategoriasRow catRow = CategoriasCurrentRow();
+            if (catRow != null)
+            {
+                fmCategoriasEd catEd = new fmCategoriasEd();
+                Categorias cat = new Categorias();
+                cat.ConnectionString = Categorias.DefaultConnectionStringConfig;
+                if (cat.LoadByPrimaryKey(catRow.Id))
+                {
+                    catEd.Registro = cat;
+                    if (catEd.ShowDialog() == DialogResult.OK)
+                    {
+                        GetCategorias(txDescricao.Text);
+                    }
+                }
+            }
+        }
+
+        private void btExcluir_Click(object sender, EventArgs e)
+        {
+
+            dsCategorias.CategoriasRow catRow = CategoriasCurrentRow();
+            if (catRow != null)
+            {
+                if (Util.ConfirmaSim("Excluir o registro selecinado?"))
+                {
+                    Categorias cat = new Categorias();
+                    cat.ConnectionString = Categorias.DefaultConnectionStringConfig;
+                    if (cat.LoadByPrimaryKey(catRow.Id))
+                    {
+                        cat.MarkAsDeleted();
+                        cat.Save();
+                        GetCategorias(txDescricao.Text);
+                        categoriasBindingSource.RemoveCurrent();
+                    }
+                }
+            }
+        }

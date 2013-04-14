@@ -1,0 +1,1315 @@
+<html xmlns:spaces="" xmlns:msn=""><head><!-- MasterPage.ascx:START //--><title>Determining when a bound business objects, or any of its children, have changed - MSDN Forums</title>
+
+
+
+	
+<link rel="stylesheet" href="ShowPost.aspx_arquivos/default.css" type="text/css"><link rel="stylesheet" type="text/css" href="ShowPost.aspx_arquivos/css.css"><script language="JavaScript">var doImage=doImage;var TType=TType;
+function mhHover(tbl,idx,cls){var t,d;if(document.getElementById)t=document.getElementById(tbl);else t=document.all(tbl);if(t==null)return;if(t.getElementsByTagName)d=t.getElementsByTagName("TD");else d=t.all.tags("TD");if(d==null)return;if(d.length<=idx)return;d[idx].className=cls;}
+function footerjs(doc){if(doImage==null){var tt=TType==null?"PV":TType;doc.write('<layer visibility="hide"><div style="display:none"><img src="http://c.microsoft.com/trans_pixel.asp?source=forums&TYPE=' + tt + '&p=MSDN&URI=%2fMSDN%2fShowPost.aspx%3fPostID%3d2224316%26SiteID%3d1&GUID=1F4FC18C-F71E-47FB-8FC9-612F8EE59C61&r=http%3a%2f%2fbr.search.yahoo.com%2fsearch%3fp%3dbindingsource%2bbusiness%2bobject%2bsite%3amicrosoft.com%26y%3dBuscar%26fr%3d%26ei%3dUTF-8%26vm%3dp%26rd%3dr1" width=0 height=0 hspace=0 vspace=0 border=0 alt=""/></div></layer>');}}msvi_qllc = "en-us";msvi_qldir = "LTR";msvi_qlhost = "http://forums.microsoft.com";</script><meta name="WT.sp" content="_msdn_"><script language="JavaScript" src="ShowPost.aspx_arquivos/broker.js"></script><link rel="stylesheet" type="text/css" href="ShowPost.aspx_arquivos/ql.css"><script type="text/javascript" src="ShowPost.aspx_arquivos/ql.js"></script><link rel="alternate" type="application/rss+xml" title="Determining when a bound business objects, or any of its children, have changed" href="http://forums.microsoft.com/MSDN/rss.aspx?postID=2224316&amp;forumID=7"><meta name="Search.MSForums.SiteID" content="1"><meta name="Search.MSForums.GroupID" content="2"><meta name="Search.MSForums.GroupName" content="Windows Forms"><meta name="Search.MSForums.ForumID" content="7"><meta name="Search.MSForums.ForumName" content="Windows Forms Data Controls and Databinding"><meta name="Search.MSForums.ThreadID" content="2224316"><meta name="Search.MSForums.ThreadName" content="Determining when a bound business objects, or any of its children, have changed"><meta name="Search.MSForums.IsAnswered" content="1"><meta name="Search.MSForums.IsQuestion" content="1"><meta name="Search.MSForums.ViewType" content="Thread"><meta name="Search.MSForums.HelpfulThread" content="0"><meta name="Search.MSForums.ThreadStarterUserID" content="107824"><meta name="Search.MSForums.ThreadStarterUserName" content="Anjo Gasa"><meta name="Search.MSForums.ValidationCount" content="0"><meta name="Search.MSForums.ThreadType" content="Answered Question"><meta name="Search.MSForums.ThreadStartDate" content="10/3/2007 5:43:18 PM"><meta name="Search.MSForums.ThreadAnsweredDate" content="10/5/2007 7:55:59 AM"><meta name="Search.MSForums.ThreadAnswererUserID" content="695864"><meta name="Search.MSForums.ThreadAnswererUserName" content="Yu Guo – MSFT"><meta name="Search.MSForums.ThreadContributorUserID" content="107824"><meta name="Search.MSForums.ThreadContributorUserName" content="Anjo Gasa"><meta name="Search.MSForums.ThreadContributorUserID" content="695864"><meta name="Search.MSForums.ThreadContributorUserName" content="Yu Guo – MSFT"><link href="ShowPost.aspx_arquivos/WebResource.css" type="text/css" rel="stylesheet"></head><body class="margins">	
+
+	<div id="msviMasthead"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tbody><tr><td width="100%"><table border="0" cellpadding="0" cellspacing="0" height="22" width="100%"><tbody><tr><td id="msviRegionIdGraphic" bgcolor="#ffffff"></td><td bgcolor="#3568cc" width="100%"><img src="ShowPost.aspx_arquivos/gradient.jpg" alt="*" title="" height="22" width="250"></td></tr></tbody></table></td><td id="msviGlobalToolbar" dir="ltr" align="left" bgcolor="#3568cc" height="22" nowrap="nowrap"><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td id="panelTd" class="gt0" nowrap="nowrap"><a href="javascript:void(0)">Quick Links&nbsp;</a><script>document.write('<img src="/library/mnp/2/gif/ql.gif" width="11px" height="4px" alt="">');</script><img src="ShowPost.aspx_arquivos/ql.gif" alt="" height="4" width="11"><div id="panelDiv" style="position: absolute; visibility: hidden; z-index: 100;"></div></td><td class="gtsep">|</td><td class="gt0" onmouseover="this.className='gt1'" onmouseout="this.className='gt0'" nowrap="nowrap"><a href="http://go.microsoft.com/?linkid=4412890">Home</a></td><td class="gtsep">|</td><td class="gt0" onmouseover="this.className='gt1'" onmouseout="this.className='gt0'" nowrap="nowrap"><a href="http://go.microsoft.com/?linkid=4412891">Worldwide</a></td><td class="msviPPSpace"></td></tr></tbody></table></td></tr></tbody></table><table border="0" cellpadding="0" cellspacing="0" width="100%"><tbody><tr valign="top"><td width="100%"><table style="" border="0" cellpadding="0" cellspacing="0" height="42" width="100%"><tbody><tr valign="top"><td id="msviBrandBanner" bgcolor="#ffffff"><a href="http://msdn.microsoft.com/"><img src="ShowPost.aspx_arquivos/msdn_masthead_ltr.gif" alt="MSDN" title="" border="0" height="42" width="225"></a></td><td bgcolor="#6799ff" width="100%"><img src="ShowPost.aspx_arquivos/gradient_002.jpg" alt="*" title="" height="42" width="250"></td></tr></tbody></table></td><td id="msviGlobalSearch" bgcolor="#6799ff">Search Microsoft.com for:<br><form id="msviSearchForm" action="/library/toolbar/3.0/search.aspx" target="_top"><input name="View" value="en-us" type="hidden"><input name="charset" value="iso-8859-1" type="hidden"><nobr><div style="height: 18px;"><input name="qu" id="msviSearchBox" maxlength="255"><input id="msviGoButton" value="Go" type="submit"></div></nobr></form></td></tr></tbody></table><div id="msviMastheadHR"></div></div>
+		<!-- NoBugForm:START //-->
+		<form name="aspnetForm" method="post" action="ShowPost.aspx?PostID=2224316&amp;SiteID=1" id="aspnetForm">
+<input name="__EVENTTARGET" id="__EVENTTARGET" value="" type="hidden">
+<input name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" type="hidden">
+<input name="__LASTFOCUS" id="__LASTFOCUS" value="" type="hidden">
+<input name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKMjAxODI3MTczNw9kFgJmD2QWAmYPZBYCAgUPZBYCAgEPZBYCZg9kFgJmD2QWAmYPZBYKZg9kFgJmD2QWDAIDDxYEHgRocmVmBRsvTVNETi9kZWZhdWx0LmFzcHg/U2l0ZUlEPTEeCWlubmVyaHRtbAVqPGltZyBib3JkZXI9IjAiIHNyYz0iL01TRE4vVGhlbWVzL2RlZmF1bHQvaW1hZ2VzL2ljb25fbWluaV9ob21lLmdpZiIgc3R5bGU9InZlcnRpY2FsLWFsaWduOiBtaWRkbGU7Ij5Ib21lIGQCBQ8WBB8ABSIvTVNETi9TZWFyY2gvZGVmYXVsdC5hc3B4P1NpdGVJRD0xHwEFbjxpbWcgYm9yZGVyPSIwIiBzcmM9Ii9NU0ROL1RoZW1lcy9kZWZhdWx0L2ltYWdlcy9pY29uX21pbmlfc2VhcmNoLmdpZiIgc3R5bGU9InZlcnRpY2FsLWFsaWduOiBtaWRkbGU7Ij5TZWFyY2ggZAIHDxYEHwAFIS9NU0ROL1VzZXIvTXlGb3J1bXMuYXNweD9TaXRlSUQ9MR8BBXQ8aW1nIGJvcmRlcj0iMCIgc3JjPSIvTVNETi9UaGVtZXMvZGVmYXVsdC9pbWFnZXMvaWNvbl9taW5pX215Zm9ydW1zLmdpZiIgc3R5bGU9InZlcnRpY2FsLWFsaWduOiBtaWRkbGU7Ij5NeSBUaHJlYWRzIGQCCw8WBB8ABSUvTVNETi9Vc2VyL0ZvcnVtTWVtYmVycy5hc3B4P1NpdGVJRD0xHwEFdzxpbWcgYm9yZGVyPSIwIiBzcmM9Ii9NU0ROL1RoZW1lcy9kZWZhdWx0L2ltYWdlcy9pY29uX21pbmlfbWVtYmVybGlzdC5naWYiIHN0eWxlPSJ2ZXJ0aWNhbC1hbGlnbjogbWlkZGxlOyI+TWVtYmVyIExpc3QgZAINDxYEHwAFIC9NU0ROL1RvcEFuc3dlcmVycy5hc3B4P1NpdGVJRD0xHwEFezxpbWcgYm9yZGVyPSIwIiBzcmM9Ii9NU0ROL1RoZW1lcy9kZWZhdWx0L2ltYWdlcy9pY29uX21pbmlfdG9wYW5zd2VyZXJzLmdpZiIgc3R5bGU9InZlcnRpY2FsLWFsaWduOiBtaWRkbGU7Ij4gVG9wIEFuc3dlcmVyc2QCDw8WBB8ABSwvTVNETi9sYW5ndWFnZXMvZW4tVVMvZG9jcy9mYXEuYXNweD9TaXRlSUQ9MR8BBWg8aW1nIGJvcmRlcj0iMCIgc3JjPSIvTVNETi9UaGVtZXMvZGVmYXVsdC9pbWFnZXMvaWNvbl9taW5pX2ZhcS5naWYiIHN0eWxlPSJ2ZXJ0aWNhbC1hbGlnbjogbWlkZGxlOyI+RmFxIGQCBg9kFgJmD2QWBAIBDw9kFgIeCm9ua2V5cHJlc3MFYnJldHVybiBjbGlja0J1dHRvbihldmVudCwnX2N0bDBfTWFpbkNvbnRlbnRfUG9zdEZsYXRWaWV3X19jdGwwX1NlYXJjaFJlZGlyZWN0X19jdGwwX1NlYXJjaEJ1dHRvbicpZAIDDxBkZBYBZmQCCQ8WBB8BBRBTdWJzY3JpYmUgdG8gUlNTHwAFJy9NU0ROL3Jzcy5hc3B4P3Bvc3RJRD0yMjI0MzE2JmZvcnVtSUQ9N2QCEg8QZGQWAWZkAhMPFgQfAQUQU3Vic2NyaWJlIHRvIFJTUx8ABScvTVNETi9yc3MuYXNweD9wb3N0SUQ9MjIyNDMxNiZmb3J1bUlEPTdkGAEFHl9fQ29udHJvbHNSZXF1aXJlUG9zdEJhY2tLZXlfXxYBBT1fY3RsMDpNYWluQ29udGVudDpQb3N0RmxhdFZpZXc6X2N0bDA6VGhyZWFkU3Vic2NyaXB0aW9uQnV0dG9umx+1gAE/opPLXEJPK4siRulN/sI=" type="hidden">
+
+<script type="text/javascript">
+<!--
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+// -->
+</script>
+
+
+<script src="ShowPost.aspx_arquivos/WebResource.js" type="text/javascript"></script>
+
+			<span id="_ctl0_MainContent_PostFlatView">
+
+<script language="javascript" type="text/javascript">
+	var head=document.getElementsByTagName('HEAD').item(0);
+	var style=document.createElement('link');
+	// Adding old RTE style sheet
+	//style.href='Styles/RTEStyle.css';
+	style.rel='stylesheet';
+	style.type='text/css';
+	//head.appendChild(style);
+	
+	// Adding new RTE style sheet
+	style.href='/MSDN/WebResource.axd?d=NySzF1eivP_rMoc50GQJzcvS4MHMOEKwYrCIgDtzuznEdiAYyKQ4jovGJOr6HWDM0&t=633337194230757564';
+	head.appendChild(style);	
+    
+  function OpenWindow (target) { 
+    window.open(target, "test", "toolbar=no,scrollbars=yes,resizable=no,width=500,height=400,location=yes,left=400, top=300"); 
+  }
+</script>
+
+<script type="text/javascript" language="Javascript">
+	indexOfMovedStatus = document.location.toString().indexOf("MovedStatus");
+	if(indexOfMovedStatus > 0)
+	{
+		var resultStr = document.location.toString().substring(indexOfMovedStatus+12,document.location.toString().length);
+		if(resultStr=="NotMoved")
+		{
+			var alertStr = escape(AspNetForums.Components.ResourceManager.GetString("PostFlatView_ThreadNotMovedMsg"));
+			alert(alertStr);
+		}
+			
+	}
+</script>
+
+<span>
+<!-- Skin-NavigationMenu.ascx:Start //-->
+<table cellpadding="1" cellspacing="0" width="100%">
+	<tbody><tr>
+		<td class="lmcolumn" nowrap="nowrap">
+			 <span id="_ctl0_MainContent_PostFlatView__ctl0__ctl0__ctl0_DisplayUserWelcome">
+<!-- Skin-DisplayUserWelcome.ascx:Start //-->
+<table valign="middle" cellpadding="0" cellspacing="0" width="100%">
+    <tbody><tr>
+        <td class="lmcolumn" style="padding-left: 2px;" width="20%">
+            <a id="idPPScarab" href="http://login.live.com/login.srf?wa=wsignin1.0&amp;rpsnv=10&amp;ct=1201119661&amp;rver=4.5.2130.0&amp;wp=MCLBI&amp;wreply=http%3a%2f%2fforums.microsoft.com%2fMSDN%2fShowPost.aspx%3fPostID%3d2224316%26SiteID%3d1&amp;lc=1033&amp;cb=wizid%3df4502d34-3b8f-4a04-b741-289e08aa1782%26brand%3dMSDN%26subbrand%3dDefault%26returnurl%3dhttp%253a%252f%252fforums.microsoft.com%252fMSDN%252fShowPost.aspx%253fPostID%253d2224316%2526SiteID%253d1%26wp%3dMCLBI%26lcid%3d1033&amp;id=74335&amp;cbid=74356"><img src="ShowPost.aspx_arquivos/signin.htm" class="PassportSignIn" alt="Sign in to Windows Live ID" style="border-style: none;" id="idSI"></a>
+        </td>
+        <td class="lmcolumn">
+            <span id="_ctl0_MainContent_PostFlatView__ctl0__ctl0__ctl0_DisplayUserWelcome__ctl0_UserWelcome"></span>
+        </td>
+    </tr>
+</tbody></table>
+<!-- Skin-DisplayUserWelcome.ascx:End //-->
+</span> 
+		</td>
+		<td class="rmcolumn" nowrap="nowrap">
+			<a href="http://forums.microsoft.com/MSDN/default.aspx?SiteID=1" id="_ctl0_MainContent_PostFlatView__ctl0__ctl0__ctl0_Home" class="menuLink"><img src="ShowPost.aspx_arquivos/icon_mini_home.gif" style="vertical-align: middle;" border="0">Home </a>
+			<a href="http://forums.microsoft.com/MSDN/Search/default.aspx?SiteID=1" id="_ctl0_MainContent_PostFlatView__ctl0__ctl0__ctl0_Search" class="menuLink"><img src="ShowPost.aspx_arquivos/icon_mini_search.gif" style="vertical-align: middle;" border="0">Search </a>
+			<a href="http://forums.microsoft.com/MSDN/User/MyForums.aspx?SiteID=1" id="_ctl0_MainContent_PostFlatView__ctl0__ctl0__ctl0_MyForums" class="menuLink"><img src="ShowPost.aspx_arquivos/icon_mini_myforums.gif" style="vertical-align: middle;" border="0">My Threads </a>
+			
+			<a href="http://forums.microsoft.com/MSDN/User/ForumMembers.aspx?SiteID=1" id="_ctl0_MainContent_PostFlatView__ctl0__ctl0__ctl0_MemberList" class="menuLink"><img src="ShowPost.aspx_arquivos/icon_mini_memberlist.gif" style="vertical-align: middle;" border="0">Member List </a>
+			<a href="http://forums.microsoft.com/MSDN/TopAnswerers.aspx?SiteID=1" id="_ctl0_MainContent_PostFlatView__ctl0__ctl0__ctl0_TopAnswerersList" class="menuLink"><img src="ShowPost.aspx_arquivos/icon_mini_topanswerers.gif" style="vertical-align: middle;" border="0"> Top Answerers</a>
+			<a href="http://forums.microsoft.com/MSDN/languages/en-US/docs/faq.aspx?SiteID=1" id="_ctl0_MainContent_PostFlatView__ctl0__ctl0__ctl0_Faq" class="menuLink"><img src="ShowPost.aspx_arquivos/icon_mini_faq.gif" style="vertical-align: middle;" border="0">Faq </a>
+			
+			
+		
+			
+			&nbsp;
+		</td>
+	</tr>
+</tbody></table>
+<!-- Skin-NavigationMenu.ascx:End //--></span>
+<!-- Header and thread information display -->
+<div style="border: medium none ; width: 100%; height: auto; display: block; padding-bottom: 5px;">
+    <!-- Thread Header -->
+    <div style="width: 60%; position: relative; left: 5%; top: 12px; height: auto; float: left;" id="header1">
+        <table class="tableBorder" style="width: 100%; height: auto;" cellpadding="3" cellspacing="1">
+            <tbody><tr>
+                <td style="width: 100%;" class="column">
+                    <span id="_ctl0_MainContent_PostFlatView__ctl0_ForumName">Windows Forms Data Controls and Databinding</span></td>
+            </tr>
+            <tr>
+                <td class="fh" style="height: auto;">
+                    <table style="width: 100%;" border="0" cellpadding="0" cellspacing="0">
+                        <tbody><tr>
+                            <td align="left" valign="middle">
+                                <table style="width: 100%;" cellpadding="4" cellspacing="0">
+                                    <tbody><tr>
+                                        <td style="" align="center">
+                                            <span id="_ctl0_MainContent_PostFlatView__ctl0_PostSubject" class="forumName">Determining when a bound business objects, or any of its children, have changed</span>
+                                            <br>
+                                            <br>
+                                            <span id="_ctl0_MainContent_PostFlatView__ctl0_ThreadStats" class="forumThread">Thread Starter: <b>Anjo Gasa</b>&nbsp;&nbsp;&nbsp;Started: <b>03 Oct 2007 5:43 PM UTC</b>&nbsp;&nbsp;&nbsp;Replies: <b>1</b></span>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </td>
+            </tr>
+        </tbody></table>
+    </div>
+    <!-- Information Display -->
+    <div style="width: 20%; position: relative; right: 3%; top: 12px; height: auto; float: right;" id="header2">
+        <table class="tableBorder" style="text-align: left; width: 100%; height: auto;" cellpadding="3" cellspacing="1">
+            <tbody><tr>
+                <td style="width: 100%;" class="column">
+                    Thread Information
+                </td>
+            </tr>
+            <tr>
+                <td class="fh" style="height: auto;">
+                    <span>
+<div id="BugInformationDisplay" style="position: relative; height: 65px;">
+    <div id="IconDisplay" style="float: left; width: 25px; left: 3px; top: 3px;">
+        <a href="javascript:OpenWindow('/MSDN/languages/EN-US/docs/faq.aspx#58', target='_self')"><img title="Post (Not Read)" src="ShowPost.aspx_arquivos/AnsweredQuestion_topic_notread.gif" border="0"></a>
+    </div>
+    <div id="ResolutionDisplay" style="float: left; top: 5px; padding-left: 10px;">
+    
+    <span>Most Recent Reply:</span>
+    <strong><span id="_ctl0_MainContent_PostFlatView__ctl0__ctl4__ctl0_PostMostRecentReply">05 Oct 2007, 7:55 AM UTC</span></strong> <br>
+    
+    <span>Total Views:</span>
+    <strong><span id="_ctl0_MainContent_PostFlatView__ctl0__ctl4__ctl0_PostTotalViews">162</span></strong> <br>
+    <span>Helpful Posts:</span>
+    <strong><span id="_ctl0_MainContent_PostFlatView__ctl0__ctl4__ctl0_PostHelpfulPosts">0</span></strong> <br>
+    
+    <div id="_ctl0_MainContent_PostFlatView__ctl0__ctl4__ctl0_StatusPanel">
+	
+        <span class="">Status:</span>
+        <strong><span id="_ctl0_MainContent_PostFlatView__ctl0__ctl4__ctl0_PostStatus">Answered</span></strong><br>
+    
+</div>
+    </div>
+</div>
+</span>
+                </td>
+            </tr>
+        </tbody></table>
+    </div>
+</div>
+<div style="width: 100%; height: auto; float: left; padding-top: 5px;">
+    <table align="center" width="94%">
+        <tbody><tr>
+            <td width="100%">
+                <div style="width: 100%; padding-left: 12px; padding-right: 12px;">
+                    <table cellpadding="0" cellspacing="0" width="100%">
+                        <tbody><tr>
+                            <td>
+                                <table class="gen" cellpadding="0">
+                                    <tbody><tr>
+                                        <td colspan="2" align="left" valign="bottom">
+                                            <table class="gen" cellpadding="0">
+                                                <tbody><tr>
+                                                    <td class="txt4Bold" style="" align="left" valign="top" width="710">
+                                                        &nbsp;<a href="http://forums.microsoft.com/MSDN/default.aspx?SiteID=1" class="lnk3">MSDN Forums</a> » <a href="http://forums.microsoft.com/MSDN/default.aspx?ForumGroupID=2&amp;SiteID=1" class="lnk3">Windows Forms</a> » <a href="http://forums.microsoft.com/MSDN/ShowForum.aspx?ForumID=7&amp;SiteID=1" class="lnk3">Windows Forms Data Controls and Databinding</a> » <a class="lnk3">Determining when a bound business objects, or any of its children, have changed</a>
+                                                    </td>
+                                                    <td class="txt4rb" nowrap="nowrap">
+                                                        <span id="_ctl0_MainContent_PostFlatView__ctl0_SearchRedirect">
+<!-- Skin-SearchRedirect.ascx:Start //-->
+<input name="_ctl0:MainContent:PostFlatView:_ctl0:SearchRedirect:_ctl0:words" maxlength="64" size="34" id="_ctl0_MainContent_PostFlatView__ctl0_SearchRedirect__ctl0_words" onkeypress="return clickButton(event,'_ctl0_MainContent_PostFlatView__ctl0_SearchRedirect__ctl0_SearchButton')" type="text">
+
+<input name="_ctl0:MainContent:PostFlatView:_ctl0:SearchRedirect:_ctl0:SearchButton" value="Search" id="_ctl0_MainContent_PostFlatView__ctl0_SearchRedirect__ctl0_SearchButton" type="submit">
+<script language="javascript">
+function clickButton(e, buttonid){
+      var bt = document.getElementById(buttonid);
+      if (typeof bt == 'object'){
+            if(navigator.appName.indexOf("Netscape")>(-1)){
+                  if (e.keyCode == 13){
+                        bt.click();
+                        return false;
+                  }
+            }
+            if (navigator.appName.indexOf("Microsoft Internet Explorer")>(-1)){
+                  if (event.keyCode == 13){
+                        bt.click();
+                        return false;
+                  } 
+            } 
+      } 
+}       
+</script>
+<!-- Skin-SearchRedirect.ascx:End //-->
+</span>
+                                                    </td>
+                                                </tr>
+                                            </tbody></table>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <table class="gen" cellpadding="0">
+                                    <tbody><tr>
+                                        <td align="left" width="10">
+                                            
+                                        </td>
+                                        <td style="padding-top: 3px;" align="left">
+                                            <input name="_ctl0:MainContent:PostFlatView:_ctl0:ThreadSubscriptionButton" id="_ctl0_MainContent_PostFlatView__ctl0_ThreadSubscriptionButton" src="ShowPost.aspx_arquivos/alertme_EN.gif" alt="Subscribe to this thread" style="border-style: none;" border="0" type="image">
+                                        </td>
+                                        <td class="txt4rt" align="right" height="30" valign="bottom" width="100%">
+                                            <a href="http://forums.microsoft.com/MSDN/rss.aspx?postID=2224316&amp;forumID=7" id="_ctl0_MainContent_PostFlatView__ctl0_rssLinkTop">Subscribe to RSS<img src="ShowPost.aspx_arquivos/xml.gif" alt="Subscribe to RSS" border="0"></a>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                                <table class="tableBorder" cellpadding="0" cellspacing="0" height="25" width="100%">
+                                    <tbody><tr>
+                                        <td colspan="2" class="column">
+                                            <table cellpadding="0" cellspacing="0" width="100%">
+                                                <tbody><tr>
+                                                    <td align="left" valign="middle">
+                                                        &nbsp; &nbsp;&nbsp;&nbsp;
+                                                    </td>
+                                                    <td align="right" valign="middle">
+                                                        <a id="_ctl0_MainContent_PostFlatView__ctl0_PrevThread" class="columnText" href="http://forums.microsoft.com/MSDN/ShowPost.aspx?PostID=2223708&amp;SiteID=1">« Previous Thread </a>
+                                                        &nbsp;
+                                                        <a id="_ctl0_MainContent_PostFlatView__ctl0_NextThread" class="columnText" href="http://forums.microsoft.com/MSDN/ShowPost.aspx?PostID=2224508&amp;SiteID=1">Next Thread »</a>
+                                                    </td>
+                                                </tr>
+                                            </tbody></table>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </div>
+                
+                        <div style="width: 100%; padding-left: 12px; padding-right: 12px; padding-bottom: 12px;">
+                            <table cellpadding="0" cellspacing="0" width="100%">
+                                <tbody><tr>
+                                    <td>
+                                        <table class="tableBorder" cellpadding="0" cellspacing="0" width="100%">
+                                            <tbody><tr>
+                                                <td colspan="2">
+                                                    <table align="left" cellpadding="0" cellspacing="0" width="100%">
+                                                        <tbody><tr>
+                                                            <td class="threadSeparator" colspan="2" valign="middle">
+                                                                <a name="2224316"></a><span class="dateText">
+                                                                    &nbsp;<img src="ShowPost.aspx_arquivos/icon_post_show.gif" border="0">&nbsp;03 Oct 2007, 5:43 PM UTC
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <!-- ItemTemplate.BodyColUserInfoStart (2 rows:start of rowspan) //-->
+                                                            <td class="fhct" rowspan="2" nowrap="nowrap" width="180">
+                                                                <div style="padding-top: 4px;">
+                                                                    <b>
+                                                                        <span class="inlineLink" onclick="window.open('/MSDN/persona.aspx?ep=0&SiteID=1&fu=%2fMSDN%2fUser%2fProfile.aspx%3fUserID%3d107824%26SiteID%3d1&LCID=1033&ed=true', target='_self')">Anjo Gasa</span>
+                                                                    </b>
+                                                                    <br>
+                                                                    <img title="These stars recognize your participation in the forums. For more information about the different levels of stars, and how points are earned, please see the FAQ." alt="These stars recognize your participation in the forums. For more information about the different levels of stars, and how points are earned, please see the FAQ." src="ShowPost.aspx_arquivos/stars1.png">
+                                                                    <br>
+                                                                    
+                                                                    <input name="_ctl0:MainContent:PostFlatView:_ctl0:PostRepeater:_ctl0:MVPID" id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl0_MVPID" value="S-1-10-3-3221063114-3310420992" type="hidden">
+                                                                    
+                                                                    <span class="txt2">
+                                                                        <br>
+                                                                        
+                                                                        <br>Posts 27
+                                                                        
+                                                                        <br>
+                                                                        
+                                                                    </span>
+                                                            </div></td>
+                                                            <!-- ItemTemplate.BodyColUserInfoEnd (/2 rows:end of rowspan) //-->
+                                                            <!-- ItemTemplate.BodyColPostHeaderStart (1 row) //-->
+                                                            <td class="ft" width="100%">
+                                                                <table cellpadding="2" cellspacing="0" width="100%">
+                                                                    <tbody><tr>
+                                                                        <td style="" align="left" valign="top" width="400">
+                                                                            <span class="txt5">
+                                                                            <span id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl0_Subject" style="font-weight: bold;">Determining when a bound business objects, or any of its children, have changed</span>
+                                                                            <br>
+                                                                            <img id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl0_PostAttribute" src="ShowPost.aspx_arquivos/AnsweredQuestionIcon.gif" alt="Answered Question" style="height: 17px; width: 17px;" border="0">
+                                                                            <img src="ShowPost.aspx_arquivos/Spacer.gif" alt="">
+                                                                            <span id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl0_HelpfulLabel" class="txt7">Was this post helpful ?</span>
+                                                                            <input name="_ctl0:MainContent:PostFlatView:_ctl0:PostRepeater:_ctl0:Helpful" value="Yes" id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl0_Helpful" style="background-color: rgb(153, 204, 255);" type="submit">
+                                                                            <input name="_ctl0:MainContent:PostFlatView:_ctl0:PostRepeater:_ctl0:NotHelpful" value="No" id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl0_NotHelpful" style="background-color: rgb(153, 204, 255);" type="submit">
+                                                                            
+                                                                        </span></td>
+                                                                        <td class="txt4rt">
+                                                                            <span class="txt4rt">
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                            </span>
+                                                                            <a href="http://forums.microsoft.com/MSDN/persona.aspx?ep=0&amp;SiteID=1&amp;fu=%2fMSDN%2fAddPost.aspx%3fPostID%3d2224316%26SiteID%3d1%26ReturnUrl%3d&amp;LCID=1033&amp;ed=true"><img src="ShowPost.aspx_arquivos/newpost_en_US.gif" alt="Reply" border="0"></a>
+                                                                            <a href="http://forums.microsoft.com/MSDN/persona.aspx?ep=0&amp;SiteID=1&amp;fu=%2fMSDN%2fAddPost.aspx%3fPostID%3d2224316%26SiteID%3d1%26Quote%3dTrue&amp;LCID=1033&amp;ed=true"><img src="ShowPost.aspx_arquivos/quote_en_US.gif" alt="Quote" border="0"></a>
+                                                                            
+                                                                            
+                                                                            <span></span>
+                                                                            <a id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl0_LockPost" href="javascript:__doPostBack('_ctl0$MainContent$PostFlatView$_ctl0$PostRepeater$_ctl0$LockPost','')"></a>
+                                                                            <a id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl0_UnlockPost" href="javascript:__doPostBack('_ctl0$MainContent$PostFlatView$_ctl0$PostRepeater$_ctl0$UnlockPost','')"></a>
+                                                                            <br>
+                                                                            
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody></table>
+                                                            </td>
+                                                        </tr>
+                                                        <!-- ItemTemplate.BodyColPostHeaderEnd (/1 row) //-->
+                                                        <!-- ItemTemplate.BodyColPostBodyStart (1 row) //-->
+                                                        <tr>
+                                                            <td class="fh3a" valign="top">
+                                                                <table align="left" cellpadding="0" cellspacing="2" width="100%">
+                                                                    <tbody><tr>
+                                                                        <td rowspan="2" class="spacer">
+                                                                        </td>
+                                                                        <td colspan="3" class="txt4t" style="padding-top: 4px;" width="100%">
+                                                                            <table align="left" cellpadding="0" cellspacing="0" width="90%">
+                                                                                <tbody><tr>
+                                                                                    <td class="txt4lt" style="" width="625">
+                                                                                        <span>I
+have one main business object in an application, which is a container
+for various other business objects, themselves container other business
+objects.&nbsp; It is bound throughout various aspects of the user
+interface using a BindingSource and its Current property.&nbsp; The
+object can then be "processed" so to speak, any number of times.&nbsp;
+I would like to be able to tell if the object has changed in between
+successive processes.&nbsp; I have looked at these various options:<br><br>1.&nbsp;
+Since all my business objects implement INotifyPropertyChanged, I added
+a dirty flag in each object that gets set when a property
+changes.&nbsp; The problem is I have no way for this to be reflected to
+the parent object, and eventually my main object.<br><br>2. Event
+handlers for BindingSource::CurrentItemChanged.&nbsp; However this only
+detects changes based on the CurrentChanged event or when properties of
+the CurrentItem change, so it won't detect changes to child objects.<br><br>3.
+CurrencyManager::ItemChanged event.&nbsp; Get the CurrencyManager via
+the BindingContext for my BindingSource and attach handlers for the
+ItemChanged event.&nbsp; Again it seems to only detect changes to the
+parent object and not children.<br><br>Anjo
+
+
+
+</span>
+                                                                                        <br>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </tbody></table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left" valign="bottom" width="100%">
+                                                                            
+                                                                        </td>
+                                                                        <td class="txt5rb" nowrap="nowrap" width="*">
+                                                                            
+                                                                            &nbsp;&nbsp;
+                                                                        </td>
+                                                                        <td class="txt5rb" nowrap="nowrap" width="80">
+                                                                            <a href="http://forums.microsoft.com/MSDN/persona.aspx?ep=0&amp;SiteID=1&amp;fu=%2fMSDN%2fAddPost.aspx%3fForumID%3d3%26SiteID%3d1&amp;LCID=1033&amp;ed=true&amp;ReportPostID=2224316">
+                                                                                Report Abuse
+                                                                            </a>&nbsp;
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody></table>
+                                                            </td>
+                                                        </tr>
+                                                        <!-- ItemTemplate.BodyColPostBodyEnd (/1 row) //-->
+                                                    </tbody></table>
+                                                </td>
+                                            </tr>
+                                        </tbody></table>
+                                    </td>
+                                </tr>
+                            </tbody></table>
+                        </div>
+                        <!-- ItemTemplate.End //-->
+                    
+                        <!-- AlternatingItemTemplate.Start //-->
+                        <div style="width: 100%; padding-left: 12px; padding-right: 12px; padding-bottom: 12px;">
+                            <table cellpadding="0" cellspacing="0" width="100%">
+                                <tbody><tr>
+                                    <td>
+                                        <table class="tableBorder" cellpadding="0" cellspacing="0" width="100%">
+                                            <tbody><tr>
+                                                <td colspan="2">
+                                                    <table align="left" cellpadding="0" cellspacing="0" width="100%">
+                                                        <!-- AlternatingItemTemplate.PostHeader //-->
+                                                        <tbody><tr>
+                                                            <td class="threadSeparator" colspan="2" valign="middle">
+                                                                <a name="2233041"></a><span class="dateText">
+                                                                    &nbsp;<img alt="" src="ShowPost.aspx_arquivos/icon_post_show.gif" border="0">&nbsp;05 Oct 2007, 7:55 AM UTC
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                        <!-- AlternatingItemTemplate.PostHeaderEnd //-->
+                                                        <!-- AlternatingItemTemplate.BodyRowStart //-->
+                                                        <tr>
+                                                            <!-- AlternatingItemTemplate.BodyColUserInfoStart (2 rows:start of rowspan) //-->
+                                                            <td class="fh" rowspan="2" align="center" nowrap="nowrap" valign="top" width="180">
+                                                                <div style="padding-top: 4px;">
+                                                                    <b>
+                                                                        <span class="inlineLink" onclick="window.open('/MSDN/persona.aspx?ep=0&SiteID=1&fu=%2fMSDN%2fUser%2fProfile.aspx%3fUserID%3d695864%26SiteID%3d1&LCID=1033&ed=true', target='_self')">Yu Guo – MSFT</span>
+                                                                    </b>
+                                                                    <br>
+                                                                    <img title="These stars recognize your participation in the forums. For more information about the different levels of stars, and how points are earned, please see the FAQ." alt="These stars recognize your participation in the forums. For more information about the different levels of stars, and how points are earned, please see the FAQ." src="ShowPost.aspx_arquivos/stars4.png">
+                                                                    <br>
+                                                                    <span><div style="display: inline; height: 100%;"><font style="vertical-align: top; font-size: 80%; padding-left: 2px; padding-right: 2px; font-weight: bold;" color="#0000cc">Moderator</font></div></span>
+                                                                    <input name="_ctl0:MainContent:PostFlatView:_ctl0:PostRepeater:_ctl1:MVPID" id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl1_MVPID" value="S-1-10-3-2147387996-2561147904" type="hidden">
+                                                                    
+                                                                    <span class="txt2">
+                                                                        <br>
+                                                                        
+                                                                        <br>Posts 1,651
+                                                                        
+                                                                    </span>
+                                                                </div>
+                                                            </td>
+                                                            <!-- AlternatingItemTemplate.BodyColUserInfoEnd (/2 rows:end of rowspan) //-->
+                                                            <!-- AlternatingItemTemplate.BodyColPostHeaderStart (1 row) //-->
+                                                            <td class="f" valign="top" width="100%">
+                                                                <table cellpadding="2" cellspacing="0" width="100%">
+                                                                    <tbody><tr>
+                                                                        <td style="" align="left" valign="top" width="400">
+                                                                            <span class="txt6"><b> Answer </b>
+                                                                            <span id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl1_Subject" style="font-weight: bold;">Re: Determining when a bound business objects, or any of its children, have changed</span>
+                                                                            <br>
+                                                                            <img id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl1_PostAttribute" src="ShowPost.aspx_arquivos/AnswerIcon.gif" alt="Answer" style="height: 17px; width: 17px;" border="0">
+                                                                            <img src="ShowPost.aspx_arquivos/Spacer.gif" alt="">
+                                                                            <span id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl1_HelpfulLabel" class="txt7">Was this post helpful ?</span>
+                                                                            <input name="_ctl0:MainContent:PostFlatView:_ctl0:PostRepeater:_ctl1:Helpful" value="Yes" id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl1_Helpful" style="background-color: rgb(153, 204, 255);" type="submit">
+                                                                            <input name="_ctl0:MainContent:PostFlatView:_ctl0:PostRepeater:_ctl1:NotHelpful" value="No" id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl1_NotHelpful" style="background-color: rgb(153, 204, 255);" type="submit">
+                                                                            
+                                                                        </span></td>
+                                                                        <td class="txt4rt">
+                                                                            <span class="txt4rt">
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                            </span>
+                                                                            <a href="http://forums.microsoft.com/MSDN/persona.aspx?ep=0&amp;SiteID=1&amp;fu=%2fMSDN%2fAddPost.aspx%3fPostID%3d2233041%26SiteID%3d1%26ReturnUrl%3d&amp;LCID=1033&amp;ed=true"><img src="ShowPost.aspx_arquivos/newpost_en_US.gif" alt="Reply" border="0"></a>
+                                                                            <a href="http://forums.microsoft.com/MSDN/persona.aspx?ep=0&amp;SiteID=1&amp;fu=%2fMSDN%2fAddPost.aspx%3fPostID%3d2233041%26SiteID%3d1%26Quote%3dTrue&amp;LCID=1033&amp;ed=true"><img src="ShowPost.aspx_arquivos/quote_en_US.gif" alt="Quote" border="0"></a>
+                                                                            
+                                                                            
+                                                                            <span></span>
+                                                                            <a id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl1_LockPost" href="javascript:__doPostBack('_ctl0$MainContent$PostFlatView$_ctl0$PostRepeater$_ctl1$LockPost','')"></a>
+                                                                            <a id="_ctl0_MainContent_PostFlatView__ctl0_PostRepeater__ctl1_UnlockPost" href="javascript:__doPostBack('_ctl0$MainContent$PostFlatView$_ctl0$PostRepeater$_ctl1$UnlockPost','')"></a>
+                                                                            <br>
+                                                                            
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody></table>
+                                                            </td>
+                                                        </tr>
+                                                        <!-- AlternatingItemTemplate.BodyColPostHeaderEnd (/1 row) //-->
+                                                        <!-- AlternatingItemTemplate.BodyColPostBodyStart (1 row) //-->
+                                                        <tr>
+                                                            <td class="fh3" valign="top">
+                                                                <table align="left" cellpadding="0" cellspacing="2" width="100%">
+                                                                    <tbody><tr>
+                                                                        <td rowspan="2" class="spacer">
+                                                                        </td>
+                                                                        <td colspan="3" style="padding-top: 4px;" valign="top" width="100%">
+                                                                            <table align="left" cellpadding="0" cellspacing="0" width="90%">
+                                                                                <tbody><tr>
+                                                                                    <td class="txt4lt" style="" width="625">
+                                                                                        <span><p>Hi, Anjo,<br><br>Based
+on my understanding, you want to get notified when the properties of
+your main business object or child business objects changed, don't you?<br><br>I
+think you can just register the child business object's PropertyChanged
+event in the main object, and you can get to know which object get
+changed through sender.<br>For example.</p>
+<p align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span style="color: green;">
+<div class="codeseg">
+<div class="codecontent">
+<div class="codesniptitle"><span style="width: 100%;">Code Block</span></div>
+<p align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span style="color: green;">//We have a Main Business Object and two Child Business Objects.</span></span></p>
+<p align="left"></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: blue;">class</span> <span style="color: rgb(43, 145, 175);">BusinessMain</span> : <span style="color: rgb(43, 145, 175);">INotifyPropertyChanged</span></span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">private</span> <span style="color: rgb(43, 145, 175);">BussinessObject1</span> obj1;</span></p>
+<div style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: rgb(43, 145, 175);">BussinessObject1</span> Obj1</span> </div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">get</span> { <span style="color: blue;">return</span> obj1; }</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">set</span> { obj1 = <span style="color: blue;">value</span>; }</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">private</span> <span style="color: rgb(43, 145, 175);">BussinessObject2</span> obj2;</span></p>
+<div style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: rgb(43, 145, 175);">BussinessObject2</span> Obj2</span> </div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">get</span> { <span style="color: blue;">return</span> obj2; }</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">set</span> { obj2 = <span style="color: blue;">value</span>; }</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">private</span> <span style="color: blue;">string</span> variable = <span style="color: rgb(163, 21, 21);">"main"</span>;</span></p>
+<div style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: blue;">string</span> Variable</span> </div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">get</span> { <span style="color: blue;">return</span> variable; }</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span>&nbsp;</span><span style="color: blue;">set</span></span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">if</span> (variable != <span style="color: blue;">value</span>)</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>variable = <span style="color: blue;">value</span>;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>PropertyChanged(<span style="color: blue;">this</span>, <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">PropertyChangedEventArgs</span>(<span style="color: rgb(163, 21, 21);">"variable"</span>));</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span> </div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> BusinessMain()</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>obj1 = <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">BussinessObject1</span>();</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>obj2 = <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">BussinessObject2</span>();</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>obj1.PropertyChanged += <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">PropertyChangedEventHandler</span>(objPropertyChanged);</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>obj2.PropertyChanged += <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">PropertyChangedEventHandler</span>(objPropertyChanged);</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">void</span> objPropertyChanged(<span style="color: blue;">object</span> sender, <span style="color: rgb(43, 145, 175);">PropertyChangedEventArgs</span> e)</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>PropertyChanged(sender, e);</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"><span style="font-size: 9pt; color: blue; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>#region</span><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"> INotifyPropertyChanged Members</span> </div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: blue;">event</span> <span style="color: rgb(43, 145, 175);">PropertyChangedEventHandler</span> PropertyChanged;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; color: blue; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>#endregion</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: blue;">class</span> <span style="color: rgb(43, 145, 175);">BussinessObject1</span> : <span style="color: rgb(43, 145, 175);">INotifyPropertyChanged</span></span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">private</span> <span style="color: blue;">string</span> variable = <span style="color: rgb(163, 21, 21);">"var1"</span>;</span></p>
+<div style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: blue;">string</span> Variable</span> </div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">get</span> { <span style="color: blue;">return</span> variable; }</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">set</span></span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">if</span> (variable != <span style="color: blue;">value</span>)</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>variable = <span style="color: blue;">value</span>;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>PropertyChanged(<span style="color: blue;">this</span>, <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">PropertyChangedEventArgs</span>(<span style="color: rgb(163, 21, 21);">"variable"</span>));</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span>&nbsp;</span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: blue;">override</span> <span style="color: blue;">string</span> ToString()</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">return</span> variable;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"><span style="font-size: 9pt; color: blue; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>#region</span><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"> INotifyPropertyChanged Members</span> </div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: blue;">event</span> <span style="color: rgb(43, 145, 175);">PropertyChangedEventHandler</span> PropertyChanged;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; color: blue; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>#endregion</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: blue;">class</span> <span style="color: rgb(43, 145, 175);">BussinessObject2</span> : <span style="color: rgb(43, 145, 175);">INotifyPropertyChanged</span></span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">private</span> <span style="color: blue;">string</span> variable = <span style="color: rgb(163, 21, 21);">"var2"</span>;</span></p>
+<div style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: blue;">string</span> Variable</span> </div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">get</span> { <span style="color: blue;">return</span> variable; }</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">set</span></span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">if</span> (variable != <span style="color: blue;">value</span>)</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>variable = <span style="color: blue;">value</span>;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>PropertyChanged(<span style="color: blue;">this</span>, <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">PropertyChangedEventArgs</span>(<span style="color: rgb(163, 21, 21);">"variable"</span>));</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: blue;">override</span> <span style="color: blue;">string</span> ToString()</span> </div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">return</span> variable;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; color: blue; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>#region</span><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"> INotifyPropertyChanged Members</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">public</span> <span style="color: blue;">event</span> <span style="color: rgb(43, 145, 175);">PropertyChangedEventHandler</span> PropertyChanged;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; color: blue; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>#endregion</span></p>
+<p align="left"><font face="新宋体">&nbsp;&nbsp; }</font></p></div></div>
+<p align="left">&nbsp;</p></span></span>
+</p><p></p>
+<div style="text-align: left;"></div>
+<p class="MsoNormal" style="text-align: left;"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp; </span></span></p>
+<p>And in your application, you can try these codes</p>
+<p align="left">
+</p><div class="codeseg">
+<div class="codecontent">
+<div class="codesniptitle"><span style="width: 100%;">Code Block</span></div>
+<p align="left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span style="color: rgb(43, 145, 175);">BusinessMain</span> main;</span> </p>
+<p align="left"></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">private</span> <span style="color: blue;">void</span> Form1_Load(<span style="color: blue;">object</span> sender, <span style="color: rgb(43, 145, 175);">EventArgs</span> e)</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>main = <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">BusinessMain</span>();</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>main.PropertyChanged += <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">PropertyChangedEventHandler</span>(main_PropertyChanged);</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: rgb(43, 145, 175);">BindingSource</span> bs = <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">BindingSource</span>();</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>bs.DataMember = <span style="color: rgb(163, 21, 21);">"BusinessMain"</span>;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>bs.DataSource = main;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>dataGridView1.AutoGenerateColumns = <span style="color: blue;">false</span>;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: rgb(43, 145, 175);">DataGridViewTextBoxColumn</span> column1 = <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">DataGridViewTextBoxColumn</span>();</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>column1.DataPropertyName = <span style="color: rgb(163, 21, 21);">"Obj1"</span>;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>dataGridView1.Columns.Add(column1);</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: rgb(43, 145, 175);">DataGridViewTextBoxColumn</span> column2 = <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">DataGridViewTextBoxColumn</span>();</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>column2.DataPropertyName = <span style="color: rgb(163, 21, 21);">"Obj2"</span>;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>dataGridView1.Columns.Add(column2);</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: rgb(43, 145, 175);">DataGridViewTextBoxColumn</span> column3 = <span style="color: blue;">new</span> <span style="color: rgb(43, 145, 175);">DataGridViewTextBoxColumn</span>();</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>column3.DataPropertyName = <span style="color: rgb(163, 21, 21);">"Variable"</span>;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>dataGridView1.Columns.Add(column3);</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>dataGridView1.DataSource = bs;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">void</span> main_PropertyChanged(<span style="color: blue;">object</span> sender, <span style="color: rgb(43, 145, 175);">PropertyChangedEventArgs</span> e)</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: rgb(43, 145, 175);">MessageBox</span>.Show(sender.GetType().ToString() + <span style="color: rgb(163, 21, 21);">" "</span> + e.PropertyName);<span style="background-color: rgb(255, 255, 153);">//We can get to know which one has changed</span></span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"></span>&nbsp;</p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="color: blue;">private</span> <span style="color: blue;">void</span> button1_Click(<span style="color: blue;">object</span> sender, <span style="color: rgb(43, 145, 175);">EventArgs</span> e)</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>{</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>main.Obj1.Variable = <span style="color: rgb(163, 21, 21);">"happy"</span>; <span style="background-color: rgb(255, 255, 153);">//We change the value one by one</span></span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>main.Obj2.Variable = <span style="color: rgb(163, 21, 21);">"hello"</span>;</span></p>
+<div style="text-align: left;" align="left"></div>
+<p class="MsoNormal" style="text-align: left;" align="left"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>main.Variable = <span style="color: rgb(163, 21, 21);">"yes"</span>;</span></p>
+<p align="left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font face="新宋体">}</font></p></div></div>
+<p align="left">&nbsp;</p>
+<p></p>
+<div style="text-align: left;"></div>
+<p class="MsoNormal" style="text-align: left;"><span style="font-size: 9pt; font-family: 新宋体;" lang="EN-US"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></p>
+<p>More info</p>
+<p align="left"><a title="http://msdn2.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged.aspx" href="http://msdn2.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged.aspx">http://msdn2.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged.aspx</a></p>
+<p align="left">&nbsp;</p>
+<p align="left">Hope this helps,<br>Regards<br></p>
+
+<br><br><hr align="left" size="1" width="25%">Please remember to mark the replies as answers if they help and unmark them if they provide no help.
+
+</span>
+                                                                                        <br>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </tbody></table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left" valign="bottom" width="100%">
+                                                                            
+                                                                        </td>
+                                                                        <td class="txt5rb" nowrap="nowrap" width="*">
+                                                                            
+                                                                            &nbsp;&nbsp;
+                                                                        </td>
+                                                                        <td class="txt5rb" nowrap="nowrap" width="80">
+                                                                            <a href="http://forums.microsoft.com/MSDN/persona.aspx?ep=0&amp;SiteID=1&amp;fu=%2fMSDN%2fAddPost.aspx%3fForumID%3d3%26SiteID%3d1&amp;LCID=1033&amp;ed=true&amp;ReportPostID=2233041">
+                                                                                Report Abuse
+                                                                            </a>&nbsp;
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody></table>
+                                                            </td>
+                                                        </tr>
+                                                        <!-- AlternatingItemTemplate.BodyColPostBodyEnd (/1 row) //-->
+                                                    </tbody></table>
+                                                </td>
+                                            </tr>
+                                        </tbody></table>
+                                    </td>
+                                </tr>
+                            </tbody></table>
+                        </div>
+                        <!-- AlternatingItemTemplate.End //-->
+                    
+                <div style="width: 100%; padding-left: 12px; padding-right: 12px; padding-bottom: 12px;">
+                    <table cellpadding="0" cellspacing="0" width="100%">
+                        <tbody><tr>
+                            <td align="left" valign="top" width="10">
+                                
+                            </td>
+                            <td valign="top">
+                                <table class="tableBorder" align="right" cellpadding="0" cellspacing="0">
+                                    <tbody><tr>
+                                        <td>
+                                            <table cellpadding="2" cellspacing="0" width="100%">
+                                                <tbody><tr>
+                                                    <td class="column" nowrap="nowrap" valign="middle">
+                                                        &nbsp;<span id="_ctl0_MainContent_PostFlatView__ctl0_CurrentPage" class="columnText">Page 1 of 1 (2 items)</span>
+                                                    </td>
+                                                    <td class="rmcolumn" nowrap="nowrap">
+                                                        
+                                                    </td>
+                                                </tr>
+                                            </tbody></table>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </div>
+                <div style="width: 100%; padding-left: 12px; padding-right: 12px; padding-bottom: 12px;">
+                    <table cellpadding="0" cellspacing="2" width="100%">
+                        <tbody><tr>
+                            <td class="txt4Bold" style="" align="left" valign="top" width="650">
+                                <a href="http://forums.microsoft.com/MSDN/default.aspx?SiteID=1" class="lnk3">MSDN Forums</a> » <a href="http://forums.microsoft.com/MSDN/default.aspx?ForumGroupID=2&amp;SiteID=1" class="lnk3">Windows Forms</a> » <a href="http://forums.microsoft.com/MSDN/ShowForum.aspx?ForumID=7&amp;SiteID=1" class="lnk3">Windows Forms Data Controls and Databinding</a> » <a class="lnk3">Determining when a bound business objects, or any of its children, have changed</a>
+                            </td>
+                            <td class="txt5rt" nowrap="nowrap">
+                                <select name="_ctl0:MainContent:PostFlatView:_ctl0:_ctl3" onchange="javascript:setTimeout('__doPostBack(\'_ctl0$MainContent$PostFlatView$_ctl0$_ctl3\',\'\')', 0)" language="javascript" class="txt1">
+	<option selected="selected" value="">(please select)</option>
+	<option value=""></option>
+	<option value="/MSDN/default.aspx?SiteID=1">Forums Home</option>
+	<option value="/MSDN/Search/default.aspx?SiteID=1">-» Search Forums</option>
+	<option value="/MSDN/ActiveThreads.aspx?SiteID=1">-» Active Threads</option>
+	<option value="/MSDN/UnansweredQuestions.aspx?SiteID=1">-» Unanswered Posts</option>
+	<option value=""></option>
+	<option value="g-14">Feedback for forums and MSDN websites</option>
+	<option value="f-881">-» Where Is the Forum For...?</option>
+	<option value="f-54">-» Announcements</option>
+	<option value="f-52">-» Suggestions for Forums website</option>
+	<option value="f-53">-» Bug Reports for Forums website</option>
+	<option value="f-1494">-» Off-Topic Posts (Do Not Post Here)</option>
+	<option value="f-1603">-» MSDN and TechNet Website Feedback</option>
+	<option value=""></option>
+	<option value="g-273">Community Chat</option>
+	<option value="f-990">-» Hot Technology</option>
+	<option value="f-991">-» Show and Tell</option>
+	<option value=""></option>
+	<option value="g-15">ASP.NET and Visual Web Developer Forums</option>
+	<option value=""></option>
+	<option value="g-12">.NET Development</option>
+	<option value="f-1020">-» .NET Framework Setup</option>
+	<option value="f-45">-» .NET Framework Data Access and Storage</option>
+	<option value="f-38">-» XML and the .NET Framework</option>
+	<option value="f-40">-» .NET Framework Networking and Communication </option>
+	<option value="f-41">-» .NET Remoting and Runtime Serialization</option>
+	<option value="f-46">-» ASMX Web Services and XML Serialization</option>
+	<option value="f-39">-» .NET Base Class Library</option>
+	<option value="f-44">-» Common Language Runtime</option>
+	<option value="f-47">-» JScript for the .NET Framework</option>
+	<option value="f-42">-» 64-Bit .NET Framework Development.</option>
+	<option value="f-1212">-» Regular Expressions</option>
+	<option value="f-868">-» Building Development and Diagnostic Tools for .Net</option>
+	<option value="f-1638">-» Acropolis</option>
+	<option value=""></option>
+	<option value="g-35">Visual Studio Express Editions</option>
+	<option value="f-159">-» Visual Basic Express Edition </option>
+	<option value="f-160">-» Visual C# Express Edition</option>
+	<option value="f-161">-» Visual C++ Express Edition</option>
+	<option value="f-24">-» Installing and Registering Visual Studio Express Editions</option>
+	<option value=""></option>
+	<option value="g-11">Smart Device Development</option>
+	<option value="f-76">-» Device Emulator General</option>
+	<option value="f-33">-» .NET Compact Framework</option>
+	<option value="f-34">-» Smart Devices General</option>
+	<option value="f-36">-» Smart Devices VB and C# Projects</option>
+	<option value="f-35">-» Smart Devices Native C++ Development</option>
+	<option value=""></option>
+	<option value="g-10">Visual Basic</option>
+	<option value="f-65">-» Visual Basic IDE</option>
+	<option value="f-64">-» Visual Basic Language</option>
+	<option value="f-32">-» Visual Basic General</option>
+	<option value="f-879">-» Visual Basic Interop and Upgrade</option>
+	<option value="f-903">-» Visual Basic Power Packs</option>
+	<option value="f-2008">-» Feedback for Visual Basic Bug Submission Pilot</option>
+	<option value=""></option>
+	<option value="g-9">Visual C#</option>
+	<option value="f-31">-» Visual C# General</option>
+	<option value="f-59">-» Visual C# Language</option>
+	<option value="f-58">-» Visual C# IDE</option>
+	<option value=""></option>
+	<option value="g-8">Visual C++</option>
+	<option value="f-29">-» Visual C++ General</option>
+	<option value="f-96">-» Visual C++ Language</option>
+	<option value=""></option>
+	<option value="g-7">Visual J#</option>
+	<option value="f-28">-» Visual J# General</option>
+	<option value=""></option>
+	<option value="g-17">Visual FoxPro</option>
+	<option value="f-60">-» Visual FoxPro General</option>
+	<option value=""></option>
+	<option value="g-6">Visual Studio</option>
+	<option value="f-26">-» Visual Studio Setup and Installation</option>
+	<option value="f-57">-» Visual Studio Extensibility</option>
+	<option value="f-56">-» Visual Studio Debugger</option>
+	<option value="f-27">-» Visual Studio MSBuild</option>
+	<option value="f-50">-» Visual Studio Source Control and SourceSafe</option>
+	<option value="f-55">-» Visual Studio Class Designer</option>
+	<option value="f-78">-» Visual Studio Guidance Automation Toolkit </option>
+	<option value="f-75">-» Visual Studio Report Controls</option>
+	<option value="f-77">-» Crystal Reports for Visual Studio</option>
+	<option value="f-66">-» Developer Documentation and Help System</option>
+	<option value="f-1328">-» Phoenix</option>
+	<option value=""></option>
+	<option value="g-5">Visual Studio Team System</option>
+	<option value="f-20">-» Visual Studio Team System - General</option>
+	<option value="f-21">-» Visual Studio Team System - Architecture &amp; Design</option>
+	<option value="f-18">-» Visual Studio Performance Tools (Profiler)</option>
+	<option value="f-1557">-» Visual Studio Application Verifier</option>
+	<option value="f-98">-» Visual Studio Code Analysis and Code Metrics</option>
+	<option value="f-19">-» Visual Studio Team System - Testing</option>
+	<option value="f-1408">-» Visual Studio Team System - Web and Load Testing</option>
+	<option value="f-725">-» Visual Studio Team System - Database Professionals</option>
+	<option value="f-63">-» Visual Studio Team System - Microsoft Solutions Framework (MSF)</option>
+	<option value="f-22">-» Team Foundation Server - General</option>
+	<option value="f-68">-» Team Foundation Server - Setup</option>
+	<option value="f-477">-» Team Foundation Server - Administration</option>
+	<option value="f-481">-» Team Foundation Server - Build Automation</option>
+	<option value="f-930">-» Team Foundation Server – Power Tools &amp; Add-ons</option>
+	<option value="f-482">-» Team Foundation Server - Process Templates</option>
+	<option value="f-480">-» Team Foundation Server - Reporting &amp; Warehouse</option>
+	<option value="f-1466">-» Team Foundation Server - Team System Web Access</option>
+	<option value="f-478">-» Team Foundation Server - Version Control</option>
+	<option value="f-479">-» Team Foundation Server - Work Item Tracking</option>
+	<option value=""></option>
+	<option value="g-4">Visual Studio Tools for Office</option>
+	<option value="f-16">-» Visual Studio Tools for Office</option>
+	<option value=""></option>
+	<option value="g-2">Windows Forms</option>
+	<option value="f-8">-» Windows Forms General</option>
+	<option value="f-5">-» Windows Forms Designer</option>
+	<option value="f-6">-» ClickOnce and Setup &amp; Deployment Projects</option>
+	<option value="f-7">-» Windows Forms Data Controls and Databinding</option>
+	<option value="f-67">-» Windows Forms Sample Applications</option>
+	<option value=""></option>
+	<option value="g-153">Visual Studio 2008 (Pre-release)</option>
+	<option value="f-533">-» ADO.NET (Pre-release)</option>
+	<option value="f-1021">-» XML in Visual Studio 2008 (Pre-release)</option>
+	<option value="f-1022">-» Visual Basic 2008 (Pre-release)</option>
+	<option value="f-1015">-» Visual C++ 2008 (Pre-release)</option>
+	<option value="f-1016">-» Visual C# 2008 (Pre-release)</option>
+	<option value="f-1017">-» Visual Studio 2008 (Pre-release) Install and Setup</option>
+	<option value="f-1018">-» Visual Studio Tools for Office 2008 (Pre-release)</option>
+	<option value="f-1019">-» Visual Studio 2008 IDE, Debugger, Build, Deployment, Help, etc. </option>
+	<option value="f-1346">-» Visual Studio 2008 Express Editions - Installation and Setup</option>
+	<option value="f-1497">-» Visual C++ Express 2008 (Pre-release)</option>
+	<option value="f-1495">-» Visual C# Express 2008 (Pre-release)</option>
+	<option value="f-1496">-» Visual Basic Express 2008 (Pre-release)</option>
+	<option value="f-118">-» Windows Communication Foundation ("Indigo")</option>
+	<option value="f-119">-» Windows Presentation Foundation (WPF)</option>
+	<option value="f-123">-» LINQ Project General</option>
+	<option value="f-1225">-» Microsoft Synchronization Services for ADO.NET</option>
+	<option value="f-169">-» Visual Studio WPF Designer</option>
+	<option value=""></option>
+	<option value="g-20">Game Technologies:  DirectX, XNA, XACT, etc.</option>
+	<option value="f-99">-» Game Technologies: General</option>
+	<option value="f-106">-» Game Technologies: DirectX 101</option>
+	<option value="f-100">-» Game Technologies: Graphics</option>
+	<option value="f-323">-» Game Technologies: Audio / XACT</option>
+	<option value="f-386">-» Game Technolgies: XNA Build</option>
+	<option value="f-785">-» Direct3D 10</option>
+	<option value="f-846">-» XNA Framework</option>
+	<option value="f-882">-» XNA Game Studio Express</option>
+	<option value=""></option>
+	<option value="g-26">System Center</option>
+	<option value="f-128">-» Capacity Planner General </option>
+	<option value=""></option>
+	<option value="g-19">SQL Server</option>
+	<option value="f-80">-» SQL Server Integration Services</option>
+	<option value="f-81">-» Data Mining</option>
+	<option value="f-82">-» SQL Server Reporting Services</option>
+	<option value="f-83">-» SQL Server Analysis Services</option>
+	<option value="f-84">-» SQL Server Tools General</option>
+	<option value="f-85">-» Transact-SQL</option>
+	<option value="f-86">-» .NET Framework inside SQL Server</option>
+	<option value="f-87">-» SQL Server Data Access</option>
+	<option value="f-88">-» SQL Server SMO/DMO</option>
+	<option value="f-89">-» SQL Server XML</option>
+	<option value="f-90">-» SQL Server Replication</option>
+	<option value="f-91">-» SQL Service Broker</option>
+	<option value="f-92">-» SQL Server Security</option>
+	<option value="f-93">-» SQL Server Database Engine</option>
+	<option value="f-94">-» SQL Server Documentation</option>
+	<option value="f-95">-» SQL Server Setup &amp; Upgrade</option>
+	<option value="f-744">-» SQL Server Disaster Recovery and Availability</option>
+	<option value="f-97">-» SQL Server Notification Services</option>
+	<option value="f-152">-» SQL Server Compact Edition</option>
+	<option value="f-158">-» Getting started with SQL Server</option>
+	<option value="f-227">-» Database Mirroring</option>
+	<option value="f-385">-» SQL Server Express</option>
+	<option value=""></option>
+	<option value="g-428">SQL Server Katmai</option>
+	<option value="f-1613">-» .NET Framework inside SQL Server Katmai</option>
+	<option value="f-1614">-» Data Mining for SQL Server Katmai</option>
+	<option value="f-1615">-» SQL Server Katmai Analysis Services</option>
+	<option value="f-1616">-» SQL Server Katmai Data Access</option>
+	<option value="f-1617">-» SQL Server Katmai Data Warehousing</option>
+	<option value="f-1618">-» SQL Server Katmai Database Engine</option>
+	<option value="f-1619">-» SQL Server Katmai Disaster Recovery and Availability</option>
+	<option value="f-1620">-» SQL Server Katmai Documentation</option>
+	<option value="f-1621">-» SQL Server Katmai Express</option>
+	<option value="f-1622">-» SQL Server Katmai Integration Services</option>
+	<option value="f-1623">-» SQL Server Katmai Replication</option>
+	<option value="f-1624">-» SQL Server Katmai Reporting Services</option>
+	<option value="f-1625">-» SQL Server Katmai Search</option>
+	<option value="f-1626">-» SQL Server Katmai Security</option>
+	<option value="f-1627">-» SQL Server Katmai Setup and Upgrade</option>
+	<option value="f-1628">-» SQL Server Katmai SMO/DMO</option>
+	<option value="f-1629">-» SQL server Katmai Spatial</option>
+	<option value="f-1630">-» SQL Server Katmai Manageability and Tools</option>
+	<option value="f-1631">-» SQL Server Katmai XML</option>
+	<option value="f-1632">-» SQL Server Katmai Service Broker</option>
+	<option value="f-1633">-» Transact-SQL for SQL Server Katmai</option>
+	<option value=""></option>
+	<option value="g-318">Silverlight (formerly WPF/E)</option>
+	<option value="f-1182">-» Silverlight (formerly WPF/E) General Discussion</option>
+	<option value="f-1183">-» Silverlight (formerly WPF/E) Designer Issues</option>
+	<option value="f-1184">-» Silverlight (formerly WPF/E) Developer Issues</option>
+	<option value=""></option>
+	<option value="g-109">Audio and Video Development</option>
+	<option value="f-387">-» Media Foundation Development</option>
+	<option value="f-527">-» HD DVD Interactivity Authoring</option>
+	<option value=""></option>
+	<option value="g-58">Architecture</option>
+	<option value="f-228">-» Architecture General</option>
+	<option value="f-229">-» Modeling and Tools</option>
+	<option value="f-350">-» Architecture Events</option>
+	<option value=""></option>
+	<option value="g-23">Windows Live Developer Forums</option>
+	<option value="f-536">-» Windows Live General: Development</option>
+	<option value="f-111">-» Windows Live Search: Development</option>
+	<option value="f-1987">-» Windows Live Messenger Web APIs: Development</option>
+	<option value="f-112">-» Windows Live Messenger Client: Development</option>
+	<option value="f-901">-» Microsoft adCenter: Development</option>
+	<option value="f-198">-» Windows Live  Spaces: Development</option>
+	<option value="f-534">-» Windows Live Controls Development</option>
+	<option value="f-537">-» Virtual Earth: Map Control Development</option>
+	<option value="f-646">-» Windows Live ID: Development </option>
+	<option value="f-994">-» Windows Live Writer: Development</option>
+	<option value="f-1546">-» Windows Live Data Development</option>
+	<option value="f-1671">-» Windows Live Alerts Development Forum</option>
+	<option value="f-1687">-» Windows Live Agents Development</option>
+	<option value=""></option>
+	<option value="g-24">Software Development for Windows Vista</option>
+	<option value="f-113">-» Search, Organize and Visualize in Windows Vista</option>
+	<option value="f-129">-» DirectShow Development</option>
+	<option value="f-114">-» Notebook, Tablet PC, and UMPC Development</option>
+	<option value="f-116">-» Security for Applications in Windows Vista</option>
+	<option value="f-117">-» UI Development for Windows Vista</option>
+	<option value="f-120">-» General Windows Vista Development Issues</option>
+	<option value="f-121">-» Windows SDK</option>
+	<option value="f-122">-» Windows Workflow Foundation</option>
+	<option value="f-126">-» XML Paper Specification (XPS)</option>
+	<option value="f-351">-» Vista Pro-Audio Application Development</option>
+	<option value="f-352">-» Microsoft UI Automation</option>
+	<option value="f-388">-» Transactions Programming</option>
+	<option value="f-490">-» Optical Platform Discussion</option>
+	<option value="f-784">-» Windows CardSpace ("InfoCard")</option>
+	<option value="f-904">-» Application Compatibility for Windows Vista</option>
+	<option value="f-1296">-» Windows SideShow Development</option>
+	<option value="f-1874">-» Windows Imaging Component (WIC)</option>
+	<option value=""></option>
+	<option value="g-253">Internet Explorer Development</option>
+	<option value="f-923">-» Internet Explorer Web Development</option>
+	<option value="f-924">-» Internet Explorer Extension Development</option>
+	<option value=""></option>
+	<option value="g-297">Office Live Development</option>
+	<option value="f-1064">-» Office Live Basics, Essentials and Premium</option>
+	<option value="f-1647">-» Microsoft SDK for Open XML Formats</option>
+	<option value=""></option>
+	<option value="g-234">Windows Networking Development</option>
+	<option value="f-826">-» Winsock Kernel (WSK)</option>
+	<option value="f-825">-» Network Quality of Service (QoS/qWAVE)</option>
+	<option value="f-1505">-» Peer-to-Peer Networking</option>
+	<option value="f-1637">-» Windows Filtering Platform (WFP)</option>
+	<option value="f-1700">-» Windows Vista Wireless SDK</option>
+	<option value="f-1701">-» Windows XP Wireless SDK</option>
+	<option value=""></option>
+	<option value="g-25">Windows Search Technologies</option>
+	<option value="f-127">-» Windows Desktop Search Development</option>
+	<option value="f-847">-» Windows Desktop Search Help</option>
+	<option value=""></option>
+	<option value="g-294">Commerce Server</option>
+	<option value="f-1059">-» Commerce Server 2007</option>
+	<option value="f-1060">-» Commerce Server 2002 and Earlier</option>
+	<option value=""></option>
+	<option value="g-243">Connected Services Framework</option>
+	<option value="f-878">-» Connected Services Framework</option>
+	<option value=""></option>
+	<option value="g-295">Customer Care Framework</option>
+	<option value="f-1061">-» Customer Care Framework</option>
+	<option value=""></option>
+	<option value="g-18">Microsoft ISV Community Center Forums</option>
+	<option value="f-69">-» ISV Open Discussions</option>
+	<option value="f-71">-» Partnering with Microsoft</option>
+	<option value="f-231">-» Architecture, Tools, and Process for ISVs</option>
+	<option value="f-74">-» Visual Basic for Applications (VBA) </option>
+	<option value="f-1429">-» Windows Error Reporting for ISVs </option>
+	<option value=""></option>
+	<option value="g-296">Gadgets</option>
+	<option value="f-1062">-» Web Gadget Development</option>
+	<option value="f-1063">-» Sidebar Gadget Development</option>
+	<option value=""></option>
+	<option value="g-398">BizTalk Server</option>
+	<option value="f-1470">-» BizTalk R2 General</option>
+	<option value="f-1471">-» BizTalk R2 Adapters and Adapter Pack</option>
+	<option value="f-1472">-» BizTalk EDI and AS2</option>
+	<option value="f-1473">-» BizTalk Interceptors</option>
+	<option value="f-1474">-» BizTalk RFID</option>
+	<option value=""></option>
+	<option value="g-328">SharePoint Products and Technologies</option>
+	<option value="f-1200">-» SharePoint - General Question and Answers and Discussion</option>
+	<option value="f-1201">-» SharePoint - Setup, Upgrade, Administration and Operation</option>
+	<option value="f-1202">-» SharePoint - Design and Customization</option>
+	<option value="f-1203">-» SharePoint - Development and Programming</option>
+	<option value="f-1204">-» SharePoint - Business Data Catalog</option>
+	<option value="f-1205">-» SharePoint - Business Intelligence</option>
+	<option value="f-1206">-» SharePoint - InfoPath Forms Services</option>
+	<option value="f-1207">-» SharePoint - Workflow</option>
+	<option value="f-1208">-» SharePoint - Excel Services</option>
+	<option value="f-1209">-» SharePoint - Search</option>
+	<option value="f-1210">-» SharePoint - Knowledge Network</option>
+	<option value="f-1213">-» SharePoint - Enterprise Content Management</option>
+	<option value="f-1662">-» SharePoint - Accessibility </option>
+	<option value="f-1830">-» SharePoint - Social Computing</option>
+	<option value="f-1903">-» SharePoint - Community Advancement</option>
+	<option value="f-2012">-» SharePoint - Collaboration</option>
+	<option value=""></option>
+	<option value="g-383">Microsoft Robotics Studio</option>
+	<option value="f-1423">-» Microsoft Robotics - Community</option>
+	<option value="f-1424">-» Microsoft Robotics - Concurrency and Coordination Runtime (CCR)</option>
+	<option value="f-1425">-» Microsoft Robotics - Decentralized Software Services (DSS)</option>
+	<option value="f-1426">-» Microsoft Robotics - Simulation</option>
+	<option value="f-1427">-» Microsoft Robotics - Visual Programming Language</option>
+	<option value="f-1428">-» Microsoft Robotics - Hardware Configuration and Troubleshooting</option>
+	<option value=""></option>
+	<option value="g-389">Data Platform Development (Pre-release)</option>
+	<option value="f-1430">-» ADO.NET Data Services (Pre-Release)</option>
+	<option value="f-1556">-» Project Codename:  Jasper</option>
+	<option value="f-1988">-» Microsoft Live Labs Volta</option>
+	<option value=""></option>
+	<option value="g-421">Software Licensing and Protection Services</option>
+	<option value="f-1576">-» SecureLM General Discussion</option>
+	<option value="f-1863">-» Software Licensing and Protection Business Discussion</option>
+	<option value="f-1864">-» SLPS Microsoft's Online Service Discussion</option>
+	<option value="f-1865">-» SLPS Code Protector and Software Protection Discussion</option>
+	<option value="f-1866">-» SLPS Developer Discussion</option>
+	<option value="f-1867">-» SLP Server 2008</option>
+	<option value=""></option>
+	<option value="g-429">Software Engineering Discussion</option>
+	<option value="f-1600">-» Software Testing Discussion</option>
+	<option value=""></option>
+	<option value="g-434">Popfly</option>
+	<option value="f-1610">-» Popfly General Discussion</option>
+	<option value="f-1611">-» Popfly Bugs and Suggestions</option>
+	<option value="f-1612">-» Popfly Explorer</option>
+	<option value=""></option>
+	<option value="g-463">Visual Studio Rosario</option>
+	<option value="f-1736">-» Visual Studio Team System Code Name "Rosario"</option>
+	<option value=""></option>
+	<option value="g-483">Small Business Application Development</option>
+	<option value="f-1812">-» Small Business Application Development</option>
+	<option value=""></option>
+	<option value="g-496">Storage Platform – Core</option>
+	<option value="f-1837">-» Storage Platform – ATA</option>
+	<option value=""></option>
+	<option value="g-505">Windows Server 2008</option>
+	<option value="f-1850">-» Windows Server 2008 Application Compatibility and Certification</option>
+	<option value="f-2015">-» Server Virtualization</option>
+	<option value=""></option>
+	<option value="g-507">Office</option>
+	<option value="f-1851">-» Innovate on Office</option>
+	<option value=""></option>
+	<option value="g-510">JScript</option>
+	<option value="f-1861">-» JScript Native</option>
+	<option value=""></option>
+	<option value="g-515">HealthVault</option>
+	<option value="f-1869">-» HealthVault</option>
+	<option value=""></option>
+	<option value="g-519">Master Data Management</option>
+	<option value="f-1879">-» MDM General Discussions</option>
+	<option value="f-1880">-» MDM Integration</option>
+	<option value="f-1881">-» MDM Business Rules and Workflow</option>
+	<option value="f-1882">-» MDM Data Quality and Profiling</option>
+	<option value="f-1883">-» MDM Setup, Configuration and Security</option>
+	<option value="f-1884">-» MDM Entity and Hierarchy Management</option>
+	<option value=""></option>
+	<option value="g-522">Unified Communications Developer Forums</option>
+	<option value="f-1890">-» MICROSOFT UNIFIED COMMUNICATIONS AJAX SDK</option>
+	<option value="f-1891">-» MICROSOFT UNIFIED COMMUNICATIONS MANAGED API SDK</option>
+	<option value="f-1892">-» MICROSOFT UNIFIED COMMUNICATIONS CLIENT SDK</option>
+	<option value="f-1893">-» MICROSOFT OFFICE COMMUNICATOR 2007 SDK</option>
+	<option value="f-1894">-» MICROSOFT OFFICE COMMUNICATIONS SERVER 2007 SDK</option>
+	<option value=""></option>
+	<option value="g-531">Microsoft Research Commercial Tools</option>
+	<option value="f-1925">-» Microsoft Automatic Graph Layout</option>
+	<option value=""></option>
+	<option value="g-533">Microsoft Search Server 2008 Express</option>
+	<option value="f-1936">-» Report a Bug</option>
+	<option value="f-1937">-» Known Bugs and Workarounds</option>
+	<option value="f-1938">-» Frequently Asked Questions</option>
+	<option value="f-1939">-» Feature Requests</option>
+	<option value="f-1940">-» Installation, Configuration and Administration</option>
+	<option value="f-1941">-» Developers and Customization</option>
+	<option value="f-1942">-» Federation</option>
+	<option value=""></option>
+	<option value="g-551">Parallel Computing</option>
+	<option value="f-1985">-» Parallel Computing General</option>
+	<option value="f-1986">-» Parallel Extensions to the .NET Framework</option>
+	<option value=""></option>
+	<option value="g-555">Industry Solutions Group</option>
+	<option value="f-2002">-» Interactive Media Manager </option>
+	<option value=""></option>
+	<option value="g-560">Tellme Studio</option>
+	<option value="f-2009">-» Tellme Studio</option>
+	<option value=""></option>
+	<option value="g-565">Microsoft Reference Source</option>
+	<option value="f-2019">-» Reference Source Server Discussion</option>
+
+</select>
+                                <br>
+                                <br>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="10">
+                            </td>
+                            <td colspan="1" class="txt4rt" align="right" height="30" valign="bottom">
+                                <a href="http://forums.microsoft.com/MSDN/rss.aspx?postID=2224316&amp;forumID=7" id="_ctl0_MainContent_PostFlatView__ctl0_rssLink">Subscribe to RSS<img src="ShowPost.aspx_arquivos/xml.gif" alt="Subscribe to RSS" border="0"></a>
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </div>
+            </td>
+        </tr>
+    </tbody></table>
+    <div>
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaSiteID" id="_ctl0_MainContent_PostFlatView__ctl0_MetaSiteID" value="1" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaGroupID" id="_ctl0_MainContent_PostFlatView__ctl0_MetaGroupID" value="2" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaGroupName" id="_ctl0_MainContent_PostFlatView__ctl0_MetaGroupName" value="Windows Forms" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaForumID" id="_ctl0_MainContent_PostFlatView__ctl0_MetaForumID" value="7" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaForumName" id="_ctl0_MainContent_PostFlatView__ctl0_MetaForumName" value="Windows Forms Data Controls and Databinding" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaThreadID" id="_ctl0_MainContent_PostFlatView__ctl0_MetaThreadID" value="2224316" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaThreadName" id="_ctl0_MainContent_PostFlatView__ctl0_MetaThreadName" value="Determining when a bound business objects, or any of its children, have changed" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaIsAnswered" id="_ctl0_MainContent_PostFlatView__ctl0_MetaIsAnswered" value="1" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaIsQuestion" id="_ctl0_MainContent_PostFlatView__ctl0_MetaIsQuestion" value="1" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaViewType" id="_ctl0_MainContent_PostFlatView__ctl0_MetaViewType" value="Thread" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaHelpfulThread" id="_ctl0_MainContent_PostFlatView__ctl0_MetaHelpfulThread" value="0" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaThreadStarterUserID" id="_ctl0_MainContent_PostFlatView__ctl0_MetaThreadStarterUserID" value="107824" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaThreadStarterUserName" id="_ctl0_MainContent_PostFlatView__ctl0_MetaThreadStarterUserName" value="Anjo Gasa" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaThreadAnswererUserID" id="_ctl0_MainContent_PostFlatView__ctl0_MetaThreadAnswererUserID" value="&lt;meta name=&quot;Search.MSForums.ThreadAnswererUserID&quot; content=&quot;695864&quot;&gt;&lt;meta name=&quot;Search.MSForums.ThreadAnswererUserName&quot; content=&quot;Yu Guo – MSFT&quot;&gt;" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaThreadAnswererUserName" id="_ctl0_MainContent_PostFlatView__ctl0_MetaThreadAnswererUserName" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaThreadContributorUserID" id="_ctl0_MainContent_PostFlatView__ctl0_MetaThreadContributorUserID" value="&lt;meta name=&quot;Search.MSForums.ThreadContributorUserID&quot; content=&quot;107824&quot;&gt;&lt;meta name=&quot;Search.MSForums.ThreadContributorUserName&quot; content=&quot;Anjo Gasa&quot;&gt;&lt;meta name=&quot;Search.MSForums.ThreadContributorUserID&quot; content=&quot;695864&quot;&gt;&lt;meta name=&quot;Search.MSForums.ThreadContributorUserName&quot; content=&quot;Yu Guo – MSFT&quot;&gt;" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaThreadContributorUserName" id="_ctl0_MainContent_PostFlatView__ctl0_MetaThreadContributorUserName" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaValidationCount" id="_ctl0_MainContent_PostFlatView__ctl0_MetaValidationCount" value="0" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaThreadType" id="_ctl0_MainContent_PostFlatView__ctl0_MetaThreadType" value="Answered Question" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaThreadStatus" id="_ctl0_MainContent_PostFlatView__ctl0_MetaThreadStatus" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaStartDate" id="_ctl0_MainContent_PostFlatView__ctl0_MetaStartDate" value="10/3/2007 5:43:18 PM" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaAnsweredDate" id="_ctl0_MainContent_PostFlatView__ctl0_MetaAnsweredDate" value="10/5/2007 7:55:59 AM" type="hidden">
+        <input name="_ctl0:MainContent:PostFlatView:_ctl0:MetaDuplicateCount" id="_ctl0_MainContent_PostFlatView__ctl0_MetaDuplicateCount" type="hidden">
+	
+		
+<input name="__SCROLLPOSITIONX" id="__SCROLLPOSITIONX" value="0" type="hidden">
+<input name="__SCROLLPOSITIONY" id="__SCROLLPOSITIONY" value="0" type="hidden">
+<input name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEWtQMCifiTkgwC/ebPlQ0CgamD+AYCqpip5gICt8XN5wcC5KD/wA4C+s/p/w0C1tmv0AMC0+q87w8CvLX1qggC8fuOrAcCh7/U8wECo7H4sAcCkNmprgsC8umquAoC8umquAoC8umquAoC0f6WjwECiYDFyA4CzJKB5AUCn6qu4QEC8umquAoCnP7Nlw0C07yP+QUCqdX0vAoCqdWsgwsCqdXY5wIC7uG4gggC5+H0uwsC8umquAoCvJmJhggCz9eFwwoCzteFwwoC8umquAoCnP757AQC8umquAoCnP6l3gIC4eH4ng8CsrqGrAcC14O4mA4Csrq65AICsrrWuAoCsrqygQ4C14PU/AECsrrq1w8Csrqu5gECsrrCnQ0C5uGYyAkC2Lyn/Q8C4OHQuwsC8umquAoC1oOkxwgC7uGE5wMC5+GwvAsC5uGwvAsC+Oiv/QsC8umquAoCnP6J+QsC4+bYwAgC14OcjQ4C14OI4gEC14PQGwLXg6THCALy6aq4CgKc/p0kAoTMwoYLAoTM1iEC14PgqAcC27zT0QYCyNeJxQkCwpilhAUC8umquAoC5KeinQ4C14P00w8CqdWQ1wUCqdXk8gIC8umquAoCiY3ANwL46MuXCwLlp/r3DgLy6aq4CgLi5oD2CAL46N8yAvLpqrgKApz+gaYHAoTM5r4HAvLpqrgKAofMpoECAvjo97YKAqnViMsPAqnVnPYEAvjo44sNAqnVhMkIAqnV4JENAuPmoM0GAuPmrOwBAuPm9CUChMz+2wIC4eGcrQEC8umquAoCqNXEmwQC+Oj/iQ4C+Ojr7gECnf79zQUC4uGo5wMC5afC8wQCnf7pog0C5+GIgggCwJa2yAoChMy6zQgC+OiHwwgChMzG5wgCrar10AwCl6qh+AMCz9fN0wMClqqh+AMClKqh+AMC/eGwgggCnKr10AwCn6r10AwC8umquAoCzbr6tg4Cnf6VwQ8C8umquAoC++i/3AUCjo3ANwKp1cSbBAKEzKaBAgLj5oD2CAKEzOqwCgLy6aq4CgLB7oTnAwKMxefSCQLh4eSeDwLh4fCeDwLm4fSeDwLm4cCeDwLm4cyeDwLm4dieDwLm4cSeDwLj4YStAQLu4byCCALu4aSCCALu4bCCCALv4dTzBgLu4dTzBgLg4cDICQLh4ZzICQLu4bC8CwLy6aq4CgL76P+JDgLlp/7IDwL94bifDwLn4bifDwK6s4+jAgK3s8eSBQLAls7HDQLuvJ/DDALSvI/5BQLy6aq4CgL76Pe2CgLv4cDICQLy6aq4CgKc/umiDQKOjYDlBAKOjby6DAKOjaifBwKOjcTzDgKOjfDIAQKOjeytCQKOjZgCAo6NtOcLAo6N4I4OAo6NnOMBAuWn4soCAuWnnq8KAuWnioQNAuWnptkEAuWn0r0MAuWnzpIHAsGW3oEFAuWnlswBAuHhhOcDAu/hhOcDAtuYrb4EArSzx5IFAvLpqrgKAv+q6YgIAubh9LsLAubhwLsLAubhzLsLAubh2LsLAubhxLsLAubh0LsLAubh3LsLAuHh8LsLAuHh/LsLAuHhyLsLAuHh9LsLAuHhwLsLAuHhzLsLAuHh2LsLAuHhxLsLAuHh0LsLAuHh3LsLAuDh8LsLAuDh/LsLAuDhyLsLAuDh9LsLAvLpqrgKAoCwk84KAu/h7PMGAu/h6PMGAu/h5PMGAvLpqrgKAs/uuJ8PArazx5IFAojFy/0GAvLpqrgKAqjV5PICAsqYrb4EAsWYrb4EArmzw7EEAvLpqrgKAvvosxgCicXn0gkC5uHU8wYC7+HYnAgC4eHU8wYCzteJxQkC7+G0nQgCj8Xn0gkCiMXn0gkC5P/9nA8Cy9eFwwoC4+Gs5wMC/OH8uwsC7+HEuwsC8umquAoC++iv/QsC4OHU8wYC7uHAyAkC4+HU8wYC/eHU8wYC/OHU8wYC5+HAyAkC5uHAyAkC4eHAyAkC/eHAyAkCuLPDsQQCu7PDsQQCobPHkgUClKrd3AoCwZbOxw0Cy9eJxQkC7uHoyAkC/OGouAEC8umquAoCvJnhzAkCyNfR/ggCy9fR/ggC8umquAoCuJmRggYC/eHIng8C4+HEuwsC8umquAoCuZnZkg8C7rz3iQIC77z3iQIC5+HQ5gMC4OHEuwsC5+HskAIC5+HokAIC8umquAoC++jb0QIC/OHAyAkC6byfwwwC8umquAoCuZmRggYC4uHEng8C/eH4ng8C8umquAoCvJn19wYC2LzT0QYC8umquAoCvpmRggYC/eHkng8C8umquAoCnP79zQUChMzyPALj5vz4BALdmNmSDwLj5rCXDgLh4bSCCALy6aq4CgK7mZGCBgL94fCeDwL94fyeDwLy6aq4CgKAsPP3DAL84aiCCAL84dSBCAL84aCCCAL84ayCCAL84biCCALy6aq4CgKAsI+jAgLn4YDICQLn4YzICQLn4ZjICQLn4YTICQLn4ZDICQLn4ZzICQLn4ejICQLn4ZTICQLn4eDICQLn4ezICQLm4YDICQLm4YTICQL94ci7CwLg4dhHAufhyJwIAt2Y3YMFAvLpqrgKApuwx5IFAuHhrIIIAuHhuIIIAuHhpIIIAuHhsIIIAuHhvIIIAuHhiIIIAvLpqrgKAoGwx5IFAuDhqIIIAuLhrOcDAu/h1JwIAvLpqrgKAvSq6YgIAvzhrOcDAv3h3EcC/eGouAEC/eHURwL94aC4AQL94ay4AQLy6aq4CgL8qumICALn4fC7CwLy6aq4CgLzqoXtAwLm4fC7CwLm4fy7CwLm4ci7CwLy6aq4CgL2qtn7BQLg4fSQAgLy6aq4CgL2qqH4AwLm4dBHAvLpqrgKAo2r3dwKAuDhrLgBAvLpqrgKAu/Fo8QHAuLh2EcC3ZjRgwUC8umquAoC6cWjxAcC4uHERwLy6aq4CgLSxd+YDwL94cRHAvLpqrgKAu/F35gPAv3hpLgBAvLpqrgKAtvF35gPAvzhpLgBAu/h2EcC7+HERwLv4dBHAu/h3EcC7+GouAEC8umquAoC7MXL/QYC7uHYRwLu4cRHAu7h0EcC7uHcRwLu4ai4AQLy6aq4CgLTxefSCQLh4cCcCALy6aq4CgLtxefSCQLg4dycCALg4dicCALg4dScCALg4dCcCALj4fScCALj4fCcCALj4cycCALy6aq4CgLTxY+MCALv4cCcCALv4dycCALy6aq4CgLvxY+MCALCmN2DBQLy6aq4CgLSxbvhAwLCmKGEBQLy6aq4CgLvxbvhAwLdmKGEBQKqnZbnDQLsi+mxAwLon9BEAu2dg4QMApzOnJ4GAp/yjOAFAvPKzsIJAsfBraoKAqfBgOoIAoasj8UGAsGK06sKAufbleoDAoCTjPEJAuCGjMEIAtr1kuECArONpYkIAt/R6KcFAtmCjpYGAuvK4sMEArv+idwKAqqLh0ECrpau2wcChJy7pg2AlK+yYGPgwM81KBA3TZcZ3CUtTw==" type="hidden">
+
+<script type="text/javascript">
+<!--
+
+theForm.oldSubmit = theForm.submit;
+theForm.submit = WebForm_SaveScrollPositionSubmit;
+
+theForm.oldOnSubmit = theForm.onsubmit;
+theForm.onsubmit = WebForm_SaveScrollPositionOnSubmit;
+// -->
+</script>
+
+		<!-- NoBugForm:END //-->	
+		<br style="overflow: hidden; line-height: 1px;" clear="all"><table id="msviFooter" cellpadding="0" cellspacing="0" width="100%"><tbody><tr valign="bottom"><td id="msviFooter2" style=""><div id="msviLocalFooter"><nobr><a href="http://go.microsoft.com/?linkid=317027" target="_top">Manage Your Profile</a></nobr><wbr></div><div id="msviGlobalFooter"><span dir="ltr">© 2008 Microsoft Corporation. All rights reserved.&nbsp;</span><nobr><a href="http://go.microsoft.com/?linkid=4412892" target="_parent">Terms of Use</a> |</nobr><wbr><nobr><a href="http://go.microsoft.com/?linkid=4412893" target="_parent">Trademarks</a> |</nobr><wbr><nobr><a href="http://go.microsoft.com/?linkid=4412894" target="_parent">Privacy Statement</a></nobr></div></td><td bgcolor="#669aff" width="105"><img src="ShowPost.aspx_arquivos/text.jpg" alt="Microsoft" title="" border="0" height="29" width="105"></td></tr></tbody></table><div style="display: none;"><script type="text/javascript">var gDomain="m.webtrends.com";var gDcsId="dcskz05ix00000827dzqj3cz8_6s4l";var gFpc="WT_FPC";if(document.cookie.indexOf(gFpc+"=")==-1){document.write("<SCR"+"IPT TYPE='text/javascript' SRC='"+"http"+(window.location.protocol.indexOf('https:')==0?'s':'')+"://"+gDomain+"/"+gDcsId+"/wtid.js"+"'><\/SCR"+"IPT>");}</script><script src="ShowPost.aspx_arquivos/wt.js" type="text/javascript"></script><noscript><img
+border="0" name="DCSIMG" width="1" height="1"
+src="http://m.webtrends.com/dcskz05ix00000827dzqj3cz8_6s4l/njs.gif?dcsuri=/nojavascript&WT.js=No"/></noscript></div>
+		<script language="javascript">footerjs(document);</script><layer visibility="hide"></layer><div style="display: none;"><img src="ShowPost.aspx_arquivos/trans_pixel.gif" alt="" border="0" height="0" hspace="0" vspace="0" width="0"></div>
+
+	<!-- MasterPage.ascx:END //--></div></div></span></form></body></html>
